@@ -58,7 +58,7 @@ We organize our study around four research questions:
 \section{Related Work}
 \label{sec:related}
 \paragraph{Multicultural social-norm corpora and regional models.}
-Social Chemistry 101 \citep{forbes-etal-2020-social}, SODA \citep{kim-etal-2023-soda}, NormDial \citep{li-etal-2023-normdial}, SocialDial \citep{zhan2023socialdial}, MINDS \citep{sahu-etal-2025-minds}, and NormAd \citep{rao-etal-2025-normad} establish foundational norm-grounded reasoning and cross-cultural benchmarks, while assistive negotiation agents \citep{hua-etal-2024-assistive} and CC-Mediation \citep{lee-etal-2026-cc} examine norm-aware conflict resolution. \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} extends these resources to KO-KR and formalizes V2R repair, and LoSoNA \citep{winiarek2026losona} evaluates adaptation to implicit group-chat precedents. Dynamic multi-agent norm benchmarks, including CRSEC \citep{ren2024crsec}, emergent convention simulations \citep{ashery2025conventions}, implicit alignment \citep{wang-etal-2025-implicit}, LiveCultureBench \citep{pham-etal-2026-liveculturebench}, and mechanism-based audits \citep{muralidharan2026behavior}, highlight the gap between simulated plausibility and verifiable normative behavior. Korean sovereign models (\textbf{EXAONE 4.5} \citep{lgai2026exaone45}, \textbf{A.X K2} \citep{baek2026axk2}, \texttt{Solar-Mini-4.5}, \texttt{KT-Mi:dm-3.0-Pro}) and global families (\texttt{Gemma 4} \citealp{gemma2026gemma4}, \texttt{Qwen4}, \texttt{DeepSeek-V4.1}) motivate measuring whether lightweight regional models match larger peers once harnessed.
+Social Chemistry 101 \citep{forbes-etal-2020-social}, SODA \citep{kim-etal-2023-soda}, NormDial \citep{li-etal-2023-normdial}, SocialDial \citep{zhan2023socialdial}, MINDS \citep{sahu-etal-2025-minds}, and NormAd \citep{rao-etal-2025-normad} establish foundational norm-grounded reasoning and cross-cultural benchmarks, while assistive negotiation agents \citep{hua-etal-2024-assistive} and CC-Mediation \citep{lee-etal-2026-cc} examine norm-aware conflict resolution. \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} extends these resources to KO-KR and formalizes V2R repair, and LoSoNA \citep{winiarek2026losona} evaluates adaptation to implicit group-chat precedents. Dynamic multi-agent norm benchmarks, including CRSEC \citep{ren2024crsec}, emergent convention simulations \citep{ashery2025conventions}, implicit alignment \citep{wang-etal-2025-implicit}, LiveCultureBench \citep{pham-etal-2026-liveculturebench}, and mechanism-based audits \citep{muralidharan2026behavior}, highlight the gap between simulated plausibility and verifiable normative behavior. Korean sovereign models (\textbf{EXAONE 4.5} \citep{lgai2026exaone45}, \textbf{A.X K2} \citep{baek2026axk2}, \texttt{Solar-Mini-4.5}, \texttt{KT-Mi:dm-3.0-Pro}) and global families (\texttt{Gemma 4}, \texttt{Qwen4}, \texttt{DeepSeek-V4.1}; \citealp{gemma2026gemma4}) motivate measuring whether lightweight regional models match larger peers once harnessed.
 
 \paragraph{Conversational memory and over-personalization.}
 LoCoMo \citep{maharana-etal-2024-evaluating}, LoCoMo-Plus \citep{li-etal-2026-locomo}, and context-driven retrieval \citep{chang-chen-2026-users} measure long-horizon recall, whereas SPASM \citep{luo2026spasm} and OP-Bench \citep{hu-etal-2026-op} expose persona drift and over-personalization. Building on \textsc{NormGenesis-Evo}'s segment-isolation finding \citep{hong2026normgenesisevo}, Study~3 pits unconditional profiling (\texttt{A2\_Profile}) against scope-gated control (\texttt{A3}--\texttt{A5}).
@@ -241,7 +241,7 @@ S3 FullMCR & 0.007 & 0.010 & 0.004 & 0.69$\times$ & 0.0126 \\
 Appendix Figure~\ref{fig:pareto}a and Appendix Table~\ref{tab:crossmodel} confirm universal gains across all five model families on Study~2 V2R \texttt{DetMCR} (\texttt{H0} $\!\to\!$ \texttt{H6}): \texttt{Solar-Mini-4.5} (KR) $52.8\%\!\to\!\mathbf{88.9\%}$ ($+36.1$ pp), \texttt{Qwen4-35B-A3B} (CN) $41.7\%\!\to\!\mathbf{84.3\%}$ ($+42.6$ pp), \texttt{Gemma-4-31B} (US) $70.4\%\!\to\!\mathbf{88.9\%}$ ($+18.5$ pp), \texttt{DeepSeek-V4.1-Flash} (CN) $69.4\%\!\to\!\mathbf{82.4\%}$ ($+13.0$ pp), and \textbf{\texttt{KT-Mi:dm-3.0-Pro} (KR) $44.4\%\!\to\!\mathbf{90.7\%}$ ($+46.3$ pp)}. On the identical core-54 scenarios, harnessed Korean models (\texttt{Solar-Mini} $92.6\%$, \texttt{KT-Mi:dm} $90.7\%$) beat unharnessed global peers (\texttt{Gemma-4-31B} $61.1\%$ \texttt{H0} / $72.2\%$ \texttt{H1}; \texttt{DeepSeek-V4.1} $66.7\%$ \texttt{H0} / $64.8\%$ \texttt{H1}) by \textbf{+18 to +31 pp}, matching Study~1 (\texttt{KT-Mi:dm} \texttt{DetPass} $72.2\%\!\to\!97.2\%$, \texttt{DetMCR} $69.4\%\!\to\!75.0\%$).
 
 \paragraph{Same-family scaling (Study~4).}
-On the $N=54$ core benchmark ($1{,}674$ outputs; \texttt{Haiku} audit; Appendix Table~\ref{tab:study4-scaling}), \textbf{Study~2 V2R} shows compact harnessed models beating larger siblings on completion at lower cost, though trailing slightly on holistic \texttt{Haiku} ($-0.12$ to $-0.32$): \texttt{Solar-Mini}+\texttt{H6} tops \texttt{Pro-4} on \texttt{DetMCR} by \textbf{+50.0 pp} ($92.6\%$ vs.\ $42.6\%$ \texttt{H0}; $+44.4$ pp vs.\ \texttt{H1\_TTS}, $p\!<\!10^{-4}$; $8.4\times$ cheaper, \$0.18 vs.\ \$1.52/1k) and \texttt{FullMCR} ($72.2\%$ vs.\ $42.6\%$/$44.4\%$), while \texttt{Qwen3.5-9B}+\texttt{H6} tops \texttt{Qwen3-235B} by \textbf{+24.1 pp} ($70.4\%$ vs.\ $46.3\%$, $p\!=\!0.009$). On \textbf{Study~3} (independent of $V_{\mathrm{det}}$), \texttt{Solar-Mini}+\texttt{A5} ($81.5\%$/$4.426$ vs.\ $75.9\%$/$4.311$) and \texttt{Qwen3.5-9B}+\texttt{A5} ($83.3\%$/$4.256$ vs.\ $70.4\%$/$3.891$) win on \textbf{both \texttt{FullMCR} and \texttt{Haiku}}. \texttt{Gemma-3-4B}+\texttt{H6} flips S2 \texttt{DetMCR} ($79.6\%$ vs.\ $61.1\%$, $p\!=\!0.018$) yet lags on S3 ($42.6\%$ vs.\ $88.9\%$), and \texttt{Llama-3.1-8B} fails in repair loops (S2 \texttt{FullMCR} $9.3\%$), while \emph{every} 70B--235B sibling collapses under \texttt{A2\_Profile} ($55.6\%$--$88.9\%$ shift OT).
+On the $N=54$ core benchmark ($1{,}674$ outputs; \texttt{Haiku} audit; Appendix Table~\ref{tab:study4-scaling}), \textbf{Study~2 V2R} shows compact harnessed models beating larger siblings on completion at lower cost, though trailing slightly on holistic \texttt{Haiku} ($-0.12$ to $-0.32$): \texttt{Solar-Mini}+\texttt{H6} tops \texttt{Pro-4} on \texttt{DetMCR} by \textbf{+50.0 pp} ($92.6\%$ vs.\ $42.6\%$ \texttt{H0}; $+44.4$ pp vs.\ \texttt{H1\_TTS}, $p\!<\!10^{-4}$; $8.4\times$ cheaper, \$0.18 vs.\ \$1.52/1k) and \texttt{FullMCR} ($72.2\%$ vs.\ $42.6\%$/$44.4\%$), while \texttt{Qwen3.5-9B}+\texttt{H6} tops \texttt{Qwen3-235B} by \textbf{+24.1 pp} ($70.4\%$ vs.\ $46.3\%$, $p\!=\!0.009$). On \textbf{Study~3} (where \texttt{Haiku} scores scope, overtransfer, and recovery independently of $V_{\mathrm{det}}$), \texttt{Solar-Mini}+\texttt{A5} ($81.5\%$/$4.426$ vs.\ $75.9\%$/$4.311$) and \texttt{Qwen3.5-9B}+\texttt{A5} ($83.3\%$/$4.256$ vs.\ $70.4\%$/$3.891$) win on \textbf{both \texttt{FullMCR} and \texttt{Haiku}}. \texttt{Gemma-3-4B}+\texttt{H6} flips S2 \texttt{DetMCR} ($79.6\%$ vs.\ $61.1\%$, $p\!=\!0.018$) yet lags on S3 ($42.6\%$ vs.\ $88.9\%$), and \texttt{Llama-3.1-8B} fails in repair loops (S2 \texttt{FullMCR} $9.3\%$), while \emph{every} 70B--235B sibling collapses under \texttt{A2\_Profile} ($55.6\%$--$88.9\%$ shift OT).
 
 \paragraph{Two-way ANOVA variance attribution.}
 Table~\ref{tab:anova} and Appendix Figure~\ref{fig:pareto}b show statistically significant harness effects across \emph{every single study and metric} ($p_{\mathrm{Harn}} \le 0.013$). Relative to dominant scenario-level variance, harness variance \textbf{exceeds model variance} on \textbf{Study~1 overall quality ($1.79\times$)}, \textbf{Study~2 V2R \texttt{VPIS} ($3.44\times$, $\eta^2_{\mathrm{Harn}}=0.044$ vs.\ $0.013$)}, \textbf{Study~2 V2R \texttt{FullMCR} ($1.75\times$, $\eta^2_{\mathrm{Harn}}=0.051$ vs.\ $0.029$)}, and \textbf{Study~3 overall quality ($1.04\times$)}.
@@ -334,8 +334,8 @@ Tapan Chugh, Vidushi Singh, Krish Jain, Arvind Krishnamurthy, and Ratul
   Chen}]{dong2025xgrammar}
 Yixin Dong, Charlie~F. Ruan, Yaxing Cai, Ruihang Lai, Ziyi Xu, Yilong Zhao, and
   Tianqi Chen. 2025.
-\newblock {XGrammar}: Flexible and efficient structured generation engine for
-  large language models.
+\newblock \href {https://arxiv.org/abs/2411.15100} {{XGrammar}: Flexible and
+  efficient structured generation engine for large language models}.
 \newblock In \emph{Proceedings of the 8th MLSys Conference (MLSys 2025)}.
 
 \bibitem[{Forbes et~al.(2020)Forbes, Hwang, Shwartz, Sap, and
@@ -350,7 +350,8 @@ Maxwell Forbes, Jena~D. Hwang, Vered Shwartz, Maarten Sap, and Yejin Choi.
 
 \bibitem[{{Gemma Team}(2026)}]{gemma2026gemma4}
 {Gemma Team}. 2026.
-\newblock {Gemma} 4 technical report.
+\newblock \href {https://arxiv.org/abs/2607.02770} {{Gemma} 4 technical
+  report}.
 \newblock \emph{arXiv preprint arXiv:2607.02770}.
 
 \bibitem[{Guo et~al.(2026)Guo, Hao, Wang, Fan, Luo, Li, Gao, Mei, Peng, Xu,
@@ -445,8 +446,8 @@ Yifei Li, Weidong Guo, Lingling Zhang, Rongman Xu, Muye Huang, Hui Liu, Lijiao
 
 \bibitem[{Luo and Laban(2026)}]{luo2026spasm}
 Han Luo and Guy Laban. 2026.
-\newblock {SPASM}: Stable persona-driven agent simulation for multi-turn
-  dialogue generation.
+\newblock \href {https://arxiv.org/abs/2604.09212} {{SPASM}: Stable
+  persona-driven agent simulation for multi-turn dialogue generation}.
 \newblock \emph{arXiv preprint arXiv:2604.09212}.
 \newblock Accepted to Findings of ACL 2026, as reported in the arXiv record.
 
@@ -503,9 +504,8 @@ Pritish Sahu, Anirudh Som, Ajay Divakaran, and Dimitra Vergyri. 2025.
 \newblock \href {https://aclanthology.org/2025.findings-ijcnlp.128/} {{MINDS}:
   A cross-cultural dialogue corpus for social norm classification and adherence
   detection}.
-\newblock In \emph{Proceedings of the 14th International Joint Conference on
-  Natural Language Processing and the 4th Conference of the Asia-Pacific
-  Chapter of the Association for Computational Linguistics}, pages 2039--2052.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  IJCNLP-AACL 2025}, pages 2039--2052.
 
 \bibitem[{Samanta et~al.(2026)Samanta, Shohan, Trabelsi, and
   Khoury}]{samanta-etal-2026-simple}
