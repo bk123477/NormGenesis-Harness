@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccccc}
+\toprule
+Harness & Overall [95\% CI] & EN-US & ZH-CN & KO-KR & NRF & Arc & VPIS & PreApol$\downarrow$ & DetMCR & FullMCR & RCR & \$/1k \\
+\midrule
+\texttt{H0\_Raw} & 4.472 [4.41, 4.54] & 4.65 & 4.30 & 4.46 & 4.52 & 4.55 & 90.7\% & 12.0\% & 47.2\% & 45.4\% & 92.0\% & 0.06 \\
+\texttt{H1\_TTS} & 4.518 [4.46, 4.58] & 4.72 & 4.36 & 4.48 & 4.57 & 4.61 & 91.8\% & 11.1\% & 49.5\% & 47.7\% & 92.6\% & 0.23 \\
+\texttt{H2\_Contract} & 4.362 [4.30, 4.43] & 4.58 & 4.16 & 4.35 & 4.45 & 4.45 & 96.7\% & 6.5\% & 67.6\% & 63.9\% & 96.8\% & 0.08 \\
+\texttt{H3\_V2R\_FSM} & 4.372 [4.31, 4.44] & 4.54 & 4.20 & 4.38 & 4.45 & 4.45 & 96.9\% & 5.6\% & 33.3\% & 32.4\% & 97.9\% & 0.17 \\
+\texttt{H4\_DetVerify} & 4.387 [4.32, 4.45] & 4.54 & 4.24 & 4.38 & 4.46 & 4.48 & 97.6\% & 3.7\% & 61.1\% & 59.3\% & 98.7\% & 0.29 \\
+\texttt{H5\_Full} & 4.392 [4.33, 4.46] & 4.55 & 4.15 & 4.48 & 4.46 & 4.47 & 97.8\% & 3.7\% & 59.3\% & 55.6\% & 99.3\% & 0.45 \\
+\texttt{H6\_GatedHyb} & 4.521 [4.46, 4.58] & 4.68 & 4.35 & 4.54 & 4.55 & 4.62 & 98.7\% & 3.7\% & 86.6\% & 84.7\% & 98.4\% & 0.28 \\
+\bottomrule
+\end{tabular}}
+\caption{Study~2 (EN-US, ZH-CN, and KO-KR V2R synthesis; $N=108$ scenarios $\times$ 2 primary models per row). \texttt{H6\_GatedHyb} integrates NormBank grounding, alternation-locked 5-phase FSM, and a mandatory $V_{\mathrm{det}}\!\to\!V_{\mathrm{sem}}\!\to\!V_{\mathrm{det}}$ post-gate.}
+\label{tab:study2-v2r}
+\end{table*}

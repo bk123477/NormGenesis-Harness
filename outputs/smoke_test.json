@@ -1,0 +1,175 @@
+{
+  "models": [
+    {
+      "role": "generator",
+      "alias": "solar",
+      "model": "upstage/solar-mini-4-5",
+      "status": "OK",
+      "latency_s": 1.5,
+      "prompt_tokens": 128,
+      "completion_tokens": 104,
+      "cost_usd": 1.6e-05,
+      "sample": {
+        "en": "Good morning, and I hope you're having a wonderful day. I wanted to take a moment to wish you a great start to the morning.",
+        "zh": "早上好，希望你今天过得愉快。想在这里向你问一个早安，愿你新的一天开始得顺利愉快。",
+        "ko": "좋은 아침입니다. 오늘 하루도 좋은 하루 보내시길 바랍니다. 팀장님, 좋은 아침이에요."
+      }
+    },
+    {
+      "role": "generator",
+      "alias": "qwen",
+      "model": "qwen/qwen4-35b-a3b",
+      "status": "OK",
+      "latency_s": 0.65,
+      "prompt_tokens": 69,
+      "completion_tokens": 55,
+      "cost_usd": 1.2e-05,
+      "sample": {
+        "en": "Good morning, Manager. I hope you're having a great start to your day.",
+        "zh": "经理，早上好！祝您今天工作顺利。",
+        "ko": "매니저님, 좋은 아침입니다. 오늘 하루도 건강하세요."
+      }
+    },
+    {
+      "role": "generator",
+      "alias": "gemma",
+      "model": "google/gemma-4-31b-it",
+      "status": "OK",
+      "latency_s": 0.52,
+      "prompt_tokens": 60,
+      "completion_tokens": 60,
+      "cost_usd": 2.6e-05,
+      "sample": {
+        "en": "Good morning! I hope you're having a great start to your day.",
+        "zh": "早上好，经理！祝您今天工作顺利。",
+        "ko": "안녕하세요, 팀장님. 좋은 아침입니다."
+      }
+    },
+    {
+      "role": "generator",
+      "alias": "deepseek",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "status": "OK",
+      "latency_s": 0.56,
+      "prompt_tokens": 46,
+      "completion_tokens": 58,
+      "cost_usd": 2.5e-05,
+      "sample": {
+        "en": "Good morning, I hope you're having a great start to the day.",
+        "zh": "早上好，祝您今天一切顺利。",
+        "ko": "안녕하세요, 좋은 아침입니다. 오늘도 좋은 하루 보내세요."
+      }
+    },
+    {
+      "role": "judge",
+      "alias": "nemotron",
+      "model": "nvidia/nemotron-3.5-lightning",
+      "status": "OK",
+      "latency_s": 1.11,
+      "prompt_tokens": 58,
+      "completion_tokens": 36,
+      "cost_usd": 5e-06,
+      "sample": {
+        "en": "Good morning, Manager.",
+        "zh": "早上好，经理。",
+        "ko": "안녕하세요, 팀장님."
+      }
+    },
+    {
+      "role": "judge",
+      "alias": "gpt5nano",
+      "model": "anthropic/claude-haiku-5.5",
+      "status": "OK",
+      "latency_s": 1.16,
+      "prompt_tokens": 74,
+      "completion_tokens": 90,
+      "cost_usd": 5.2e-05,
+      "sample": {
+        "en": "Good morning! I hope you had a great start to your day.",
+        "zh": "早上好！希望您今天有个美好的开始。",
+        "ko": "좋은 아침입니다! 오늘 하루 좋은 시작 되셨길 바랍니다."
+      }
+    },
+    {
+      "role": "user_sim",
+      "alias": "usersim",
+      "model": "google/gemini-2.5-flash-lite",
+      "status": "OK",
+      "latency_s": 1.15,
+      "prompt_tokens": 43,
+      "completion_tokens": 37,
+      "cost_usd": 1.9e-05,
+      "sample": {
+        "en": "Good morning, Manager.",
+        "zh": "早上好，经理。",
+        "ko": "안녕하세요, 팀장님."
+      }
+    }
+  ],
+  "budget_summary": {
+    "total_calls": 7,
+    "total_prompt_tokens": 478,
+    "total_completion_tokens": 440,
+    "total_cost_usd": 0.000156,
+    "max_budget_usd": 5.5,
+    "remaining_usd": 5.499844,
+    "by_model": [
+      {
+        "model": "anthropic/claude-haiku-5.5",
+        "calls": 1,
+        "prompt_tokens": 74,
+        "completion_tokens": 90,
+        "cost_usd": 5.2e-05
+      },
+      {
+        "model": "google/gemma-4-31b-it",
+        "calls": 1,
+        "prompt_tokens": 60,
+        "completion_tokens": 60,
+        "cost_usd": 2.6e-05
+      },
+      {
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "calls": 1,
+        "prompt_tokens": 46,
+        "completion_tokens": 58,
+        "cost_usd": 2.5e-05
+      },
+      {
+        "model": "google/gemini-2.5-flash-lite",
+        "calls": 1,
+        "prompt_tokens": 43,
+        "completion_tokens": 37,
+        "cost_usd": 1.9e-05
+      },
+      {
+        "model": "upstage/solar-mini-4-5",
+        "calls": 1,
+        "prompt_tokens": 128,
+        "completion_tokens": 104,
+        "cost_usd": 1.6e-05
+      },
+      {
+        "model": "qwen/qwen4-35b-a3b",
+        "calls": 1,
+        "prompt_tokens": 69,
+        "completion_tokens": 55,
+        "cost_usd": 1.2e-05
+      },
+      {
+        "model": "nvidia/nemotron-3.5-lightning",
+        "calls": 1,
+        "prompt_tokens": 58,
+        "completion_tokens": 36,
+        "cost_usd": 5e-06
+      }
+    ],
+    "by_tag": [
+      {
+        "tag": "smoke_test",
+        "calls": 7,
+        "cost_usd": 0.000156
+      }
+    ]
+  }
+}

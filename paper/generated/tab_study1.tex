@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+Harness & Overall [95\% CI] & EN-US & ZH-CN & KO-KR & NRF & DetMCR & FullMCR & Adh./Viol.\ & RCR & Calls & \$/1k \\
+\midrule
+\texttt{H0\_Raw} & 4.443 [4.34, 4.54] & 4.61 & 4.22 & 4.49 & 4.43 & 68.5\% & 58.3\% & 70/67\% & 91.1\% & 1.00 & 0.05 \\
+\texttt{H1\_TTS} & 4.427 [4.31, 4.53] & 4.67 & 4.28 & 4.34 & 4.43 & 69.9\% & 61.1\% & 74/66\% & 92.2\% & 4.00 & 0.20 \\
+\texttt{H2\_Contract} & 4.620 [4.53, 4.70] & 4.82 & 4.45 & 4.59 & 4.62 & 59.7\% & 58.3\% & 88/28\% & 96.9\% & 1.00 & 0.08 \\
+\texttt{H3\_V2R\_FSM} & 4.554 [4.46, 4.64] & 4.77 & 4.40 & 4.49 & 4.54 & 47.2\% & 44.0\% & 63/29\% & 97.3\% & 2.00 & 0.20 \\
+\texttt{H4\_DetVerify} & 4.614 [4.53, 4.69] & 4.76 & 4.48 & 4.60 & 4.60 & 59.3\% & 57.4\% & 90/25\% & 99.3\% & 2.54 & 0.24 \\
+\texttt{H5\_Full} & 4.643 [4.56, 4.72] & 4.81 & 4.51 & 4.61 & 4.65 & 57.4\% & 54.6\% & 82/30\% & 98.0\% & 4.86 & 0.45 \\
+\texttt{H6\_GatedHyb} & 4.642 [4.57, 4.71] & 4.75 & 4.47 & 4.70 & 4.64 & 75.9\% & 71.8\% & 97/52\% & 98.7\% & 2.50 & 0.22 \\
+\bottomrule
+\end{tabular}}
+\caption{Study~1 (EN-US, ZH-CN, and KO-KR adherence and violation synthesis; $N=108$ scenarios $\times$ 2 primary models per row). NRF is cultural norm grounding (1--5); DetMCR and FullMCR are deterministic and judge-verified Mission Completion Rates; Adh./Viol.\ shows per-type DetMCR (\%).}
+\label{tab:study1-ablation}
+\end{table*}

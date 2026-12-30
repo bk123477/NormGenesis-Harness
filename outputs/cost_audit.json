@@ -1,0 +1,445 @@
+{
+  "total_calls": 60517,
+  "total_prompt_tokens": 42404336,
+  "total_completion_tokens": 9385692,
+  "total_cost_usd": 5.594159,
+  "max_budget_usd": 6.4,
+  "remaining_usd": 0.805841,
+  "by_model": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "calls": 10363,
+      "prompt_tokens": 11132767,
+      "completion_tokens": 514552,
+      "cost_usd": 1.370553
+    },
+    {
+      "model": "kt/midm-k-3.0-pro",
+      "calls": 1898,
+      "prompt_tokens": 1906943,
+      "completion_tokens": 528271,
+      "cost_usd": 0.804005
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "calls": 8592,
+      "prompt_tokens": 5334643,
+      "completion_tokens": 2587952,
+      "cost_usd": 0.739311
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "calls": 5242,
+      "prompt_tokens": 2972551,
+      "completion_tokens": 1038992,
+      "cost_usd": 0.657055
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "calls": 5019,
+      "prompt_tokens": 3033385,
+      "completion_tokens": 1175680,
+      "cost_usd": 0.546197
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning",
+      "calls": 13421,
+      "prompt_tokens": 9367130,
+      "completion_tokens": 545650,
+      "cost_usd": 0.4277
+    },
+    {
+      "model": "upstage/solar-mini-4-5",
+      "calls": 8703,
+      "prompt_tokens": 5663795,
+      "completion_tokens": 2089366,
+      "cost_usd": 0.411908
+    },
+    {
+      "model": "upstage/solar-pro4",
+      "calls": 542,
+      "prompt_tokens": 179446,
+      "completion_tokens": 115026,
+      "cost_usd": 0.163189
+    },
+    {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "calls": 541,
+      "prompt_tokens": 155772,
+      "completion_tokens": 71888,
+      "cost_usd": 0.132678
+    },
+    {
+      "model": "google/gemini-2.5-flash-lite",
+      "calls": 2625,
+      "prompt_tokens": 972951,
+      "completion_tokens": 63656,
+      "cost_usd": 0.122758
+    },
+    {
+      "model": "qwen/qwen3-235b-a22b-2507",
+      "calls": 541,
+      "prompt_tokens": 151983,
+      "completion_tokens": 83766,
+      "cost_usd": 0.080333
+    },
+    {
+      "model": "qwen/qwen3.5-9b",
+      "calls": 1009,
+      "prompt_tokens": 516515,
+      "completion_tokens": 215099,
+      "cost_usd": 0.068494
+    },
+    {
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "calls": 1046,
+      "prompt_tokens": 577118,
+      "completion_tokens": 208462,
+      "cost_usd": 0.041892
+    },
+    {
+      "model": "google/gemma-3-4b-it",
+      "calls": 975,
+      "prompt_tokens": 439337,
+      "completion_tokens": 147332,
+      "cost_usd": 0.028086
+    }
+  ],
+  "by_tag": [
+    {
+      "tag": "eval:pair:anthropic",
+      "calls": 3334,
+      "cost_usd": 0.443315
+    },
+    {
+      "tag": "eval:s2_rubric:anthropic",
+      "calls": 3024,
+      "cost_usd": 0.428025
+    },
+    {
+      "tag": "eval:s3_rubric:anthropic",
+      "calls": 2564,
+      "cost_usd": 0.330546
+    },
+    {
+      "tag": "study2_v2r:H1_TTS:draft",
+      "calls": 2430,
+      "cost_usd": 0.319472
+    },
+    {
+      "tag": "study2_v2r:H5_Full:critic",
+      "calls": 1293,
+      "cost_usd": 0.214175
+    },
+    {
+      "tag": "study2_v2r:H5_Full:repair",
+      "calls": 1042,
+      "cost_usd": 0.200269
+    },
+    {
+      "tag": "study3:A1_TTS_Agent:draft",
+      "calls": 3078,
+      "cost_usd": 0.184587
+    },
+    {
+      "tag": "eval:s1_rubric:anthropic",
+      "calls": 1440,
+      "cost_usd": 0.168615
+    },
+    {
+      "tag": "study2_v2r:H5_Full:fsm",
+      "calls": 702,
+      "cost_usd": 0.146896
+    },
+    {
+      "tag": "study2_v2r:H5_Full:draft",
+      "calls": 702,
+      "cost_usd": 0.140707
+    },
+    {
+      "tag": "study2_v2r:H6_GatedHybrid:draft",
+      "calls": 648,
+      "cost_usd": 0.133943
+    },
+    {
+      "tag": "eval:pair:nvidia",
+      "calls": 3980,
+      "cost_usd": 0.126784
+    },
+    {
+      "tag": "study1:H1_TTS:draft",
+      "calls": 1404,
+      "cost_usd": 0.123696
+    },
+    {
+      "tag": "study1:H5_Full:critic",
+      "calls": 991,
+      "cost_usd": 0.123694
+    },
+    {
+      "tag": "study3:user_sim",
+      "calls": 2624,
+      "cost_usd": 0.122738
+    },
+    {
+      "tag": "eval:s2_rubric:nvidia",
+      "calls": 3564,
+      "cost_usd": 0.121222
+    },
+    {
+      "tag": "study2_v2r:H1_TTS:select",
+      "calls": 813,
+      "cost_usd": 0.120273
+    },
+    {
+      "tag": "study3:A5_FullAgentHarness:scope_gate",
+      "calls": 1440,
+      "cost_usd": 0.116863
+    },
+    {
+      "tag": "study3:A0_RawAgent",
+      "calls": 1566,
+      "cost_usd": 0.11169
+    },
+    {
+      "tag": "study1:H5_Full:draft",
+      "calls": 612,
+      "cost_usd": 0.111083
+    },
+    {
+      "tag": "study2_v2r:H6_GatedHybrid:critic",
+      "calls": 648,
+      "cost_usd": 0.107474
+    },
+    {
+      "tag": "study1:H5_Full:repair",
+      "calls": 626,
+      "cost_usd": 0.105948
+    },
+    {
+      "tag": "study2_v2r:H0_Raw",
+      "calls": 810,
+      "cost_usd": 0.104668
+    },
+    {
+      "tag": "study3:A5_FullAgentHarness:reply",
+      "calls": 1440,
+      "cost_usd": 0.095139
+    },
+    {
+      "tag": "study1:H5_Full:fsm",
+      "calls": 612,
+      "cost_usd": 0.094582
+    },
+    {
+      "tag": "eval:s1_rubric:nvidia",
+      "calls": 3168,
+      "cost_usd": 0.092907
+    },
+    {
+      "tag": "eval:s3_rubric:nvidia",
+      "calls": 2708,
+      "cost_usd": 0.086781
+    },
+    {
+      "tag": "study1:H6_GatedHybrid:draft",
+      "calls": 468,
+      "cost_usd": 0.079887
+    },
+    {
+      "tag": "study2_v2r:H6_GatedHybrid:sem_repair",
+      "calls": 361,
+      "cost_usd": 0.077151
+    },
+    {
+      "tag": "study3:A2_ProfileOnly:reply",
+      "calls": 1098,
+      "cost_usd": 0.069184
+    },
+    {
+      "tag": "study3:A5_FullAgentHarness:friction",
+      "calls": 1296,
+      "cost_usd": 0.067116
+    },
+    {
+      "tag": "study1:H6_GatedHybrid:critic",
+      "calls": 468,
+      "cost_usd": 0.066148
+    },
+    {
+      "tag": "study3:A2_ProfileOnly:profile",
+      "calls": 1098,
+      "cost_usd": 0.058051
+    },
+    {
+      "tag": "study1:H1_TTS:select",
+      "calls": 468,
+      "cost_usd": 0.050381
+    },
+    {
+      "tag": "study3:A1_TTS_Agent:select",
+      "calls": 1026,
+      "cost_usd": 0.048091
+    },
+    {
+      "tag": "study2_v2r:H3_V2R_FSM:fsm",
+      "calls": 324,
+      "cost_usd": 0.042255
+    },
+    {
+      "tag": "study2_v2r:H4_DetVerify:fsm",
+      "calls": 324,
+      "cost_usd": 0.041882
+    },
+    {
+      "tag": "study1:H0_Raw",
+      "calls": 468,
+      "cost_usd": 0.040962
+    },
+    {
+      "tag": "study1:H6_GatedHybrid:sem_repair",
+      "calls": 207,
+      "cost_usd": 0.038274
+    },
+    {
+      "tag": "study2_v2r:H4_DetVerify:repair",
+      "calls": 390,
+      "cost_usd": 0.03461
+    },
+    {
+      "tag": "study2_v2r:H6_GatedHybrid:det_repair1",
+      "calls": 181,
+      "cost_usd": 0.033416
+    },
+    {
+      "tag": "study2_v2r:H4_DetVerify:draft",
+      "calls": 324,
+      "cost_usd": 0.03079
+    },
+    {
+      "tag": "study1:H3_V2R_FSM:fsm",
+      "calls": 288,
+      "cost_usd": 0.029661
+    },
+    {
+      "tag": "study2_v2r:H3_V2R_FSM:draft",
+      "calls": 324,
+      "cost_usd": 0.028934
+    },
+    {
+      "tag": "study1:H3_V2R_FSM:draft",
+      "calls": 288,
+      "cost_usd": 0.02847
+    },
+    {
+      "tag": "study1:H4_DetVerify:fsm",
+      "calls": 288,
+      "cost_usd": 0.028323
+    },
+    {
+      "tag": "study1:H4_DetVerify:draft",
+      "calls": 288,
+      "cost_usd": 0.028004
+    },
+    {
+      "tag": "study2_v2r:H6_GatedHybrid:post_gate",
+      "calls": 158,
+      "cost_usd": 0.026713
+    },
+    {
+      "tag": "study2_v2r:H2_Contract",
+      "calls": 324,
+      "cost_usd": 0.026556
+    },
+    {
+      "tag": "study3:A3_ScopeGated:scope_gate",
+      "calls": 540,
+      "cost_usd": 0.025037
+    },
+    {
+      "tag": "study3:A4_RegisterLock:scope_gate",
+      "calls": 540,
+      "cost_usd": 0.024681
+    },
+    {
+      "tag": "study1:H2_Contract",
+      "calls": 288,
+      "cost_usd": 0.02204
+    },
+    {
+      "tag": "study3:A4_RegisterLock:reply",
+      "calls": 540,
+      "cost_usd": 0.01794
+    },
+    {
+      "tag": "study3:A3_ScopeGated:reply",
+      "calls": 540,
+      "cost_usd": 0.017905
+    },
+    {
+      "tag": "study1:H4_DetVerify:repair",
+      "calls": 151,
+      "cost_usd": 0.01376
+    },
+    {
+      "tag": "study3:A5_FullAgentHarness:reg_repair",
+      "calls": 98,
+      "cost_usd": 0.012956
+    },
+    {
+      "tag": "study1:H6_GatedHybrid:det_repair1",
+      "calls": 24,
+      "cost_usd": 0.004067
+    },
+    {
+      "tag": "study3:A4_RegisterLock:reg_repair",
+      "calls": 47,
+      "cost_usd": 0.002817
+    },
+    {
+      "tag": "study1:H6_GatedHybrid:post_gate",
+      "calls": 12,
+      "cost_usd": 0.001429
+    },
+    {
+      "tag": "smoke_test_v2",
+      "calls": 2,
+      "cost_usd": 0.000259
+    },
+    {
+      "tag": "smoke_test",
+      "calls": 7,
+      "cost_usd": 0.000156
+    },
+    {
+      "tag": "smoke_s4:llama70b",
+      "calls": 1,
+      "cost_usd": 7.2e-05
+    },
+    {
+      "tag": "smoke_s4:solar_pro4",
+      "calls": 1,
+      "cost_usd": 4.7e-05
+    },
+    {
+      "tag": "smoke_s4:qwen235b",
+      "calls": 1,
+      "cost_usd": 2.3e-05
+    },
+    {
+      "tag": "smoke_s4:qwen9b",
+      "calls": 1,
+      "cost_usd": 7e-06
+    },
+    {
+      "tag": "smoke_s4:llama8b",
+      "calls": 1,
+      "cost_usd": 6e-06
+    },
+    {
+      "tag": "smoke_s4:gemma4b",
+      "calls": 1,
+      "cost_usd": 5e-06
+    }
+  ]
+}

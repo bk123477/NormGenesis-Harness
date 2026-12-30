@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrcccc}
+\toprule
+Judge Pair & $n$ & Spearman $\rho$ & Raw $\alpha$ & $z$-Cal.\ $\alpha$ & OT $\kappa$ \\
+\midrule
+gemini-direct vs.\ haiku & 130 & 0.557 & 0.528 & 0.597 & 0.446 \\
+gemini-direct vs.\ nemotron & 270 & 0.132 & -0.146 & 0.048 & 0.000 \\
+haiku vs.\ nemotron & 3006 & 0.317 & -0.189 & 0.202 & 0.018 \\
+\bottomrule
+\end{tabular}}
+\caption{Three-family cross-judge reliability audit showing raw vs.\ $z$-score-calibrated Krippendorff's $\alpha$, Spearman $\rho$, and binary overtransfer Cohen's $\kappa$.}
+\label{tab:judge-rel}
+\end{table}

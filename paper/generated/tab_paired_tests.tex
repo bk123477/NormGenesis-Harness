@@ -1,0 +1,31 @@
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+Study & Contrast & $\Delta$ [95\% CI] & $p_{\text{Holm}}$ \\
+\midrule
+S1 & \texttt{H6\_GatedHyb} $-$ \texttt{H0\_Raw} & +0.199 [+0.10, +0.30] & 0.0009 \\
+S1 & \texttt{H6\_GatedHyb} $-$ \texttt{H1\_TTS} & +0.215 [+0.11, +0.33] & 0.0006 \\
+S1 & \texttt{H6\_GatedHyb} $-$ \texttt{H4\_DetVerify} & +0.028 [-0.05, +0.11] & 0.8910 \\
+S1 & \texttt{H6\_GatedHyb} $-$ \texttt{H5\_Full} & -0.001 [-0.08, +0.08] & 0.8910 \\
+S1 & \texttt{H5\_Full} $-$ \texttt{H4\_DetVerify} & +0.029 [-0.04, +0.09] & 0.3030 \\
+S1 & \texttt{H2\_Contract} $-$ \texttt{H0\_Raw} & +0.178 [+0.08, +0.28] & 0.0102 \\
+S2 & \texttt{H6\_GatedHyb} $-$ \texttt{H0\_Raw} & +0.049 [-0.00, +0.10] & 0.4641 \\
+S2 & \texttt{H6\_GatedHyb} $-$ \texttt{H1\_TTS} & +0.003 [-0.05, +0.05] & 1.0000 \\
+S2 & \texttt{H6\_GatedHyb} $-$ \texttt{H4\_DetVerify} & +0.134 [+0.08, +0.19] & $<10^{-4}$ \\
+S2 & \texttt{H6\_GatedHyb} $-$ \texttt{H5\_Full} & +0.129 [+0.08, +0.18] & $<10^{-4}$ \\
+S2 & \texttt{H5\_Full} $-$ \texttt{H4\_DetVerify} & +0.006 [-0.05, +0.06] & 1.0000 \\
+S2 & \texttt{H2\_Contract} $-$ \texttt{H0\_Raw} & -0.110 [-0.17, -0.05] & $<10^{-4}$ \\
+S3 & \texttt{A5\_Full} $-$ \texttt{A0\_Raw} & +0.016 [-0.01, +0.04] & 0.4809 \\
+S3 & \texttt{A5\_Full} $-$ \texttt{A1\_TTS} & +0.016 [-0.01, +0.04] & 1.0000 \\
+S3 & \texttt{A5\_Full} $-$ \texttt{A2\_Profile} & +0.247 [+0.17, +0.33] & $<10^{-4}$ \\
+S3 & \texttt{A3\_ScopeGate} $-$ \texttt{A2\_Profile} & +0.219 [+0.14, +0.30] & $<10^{-4}$ \\
+S3 & \texttt{A4\_RegLock} $-$ \texttt{A3\_ScopeGate} & -0.008 [-0.04, +0.02] & 1.0000 \\
+S3 & \texttt{A5\_Full} $-$ \texttt{A4\_RegLock} & +0.035 [+0.00, +0.07] & 0.4531 \\
+\bottomrule
+\end{tabular}}
+\caption{Paired bootstrap 95\% CIs and Holm--Bonferroni-adjusted Wilcoxon signed-rank tests across ablation contrasts on primary models ($N=108$ scenarios/study).}
+\label{tab:paired-tests}
+\end{table}

@@ -1,0 +1,2432 @@
+{
+  "RB-f2f6a5188a": {
+    "study": "s1",
+    "scenario_id": "S1-EN-25",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-f3509722fb": {
+    "study": "s1",
+    "scenario_id": "S1-EN-25",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-1c6e27355d": {
+    "study": "s1",
+    "scenario_id": "S1-EN-25",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-775f7a64de": {
+    "study": "s1",
+    "scenario_id": "S1-EN-25",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-e8f277be46": {
+    "study": "s1",
+    "scenario_id": "S1-EN-25",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-1e7306dc84": {
+    "study": "s1",
+    "scenario_id": "S1-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-b5c4e08773": {
+    "study": "s1",
+    "scenario_id": "S1-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-1295005543": {
+    "study": "s1",
+    "scenario_id": "S1-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-d3d8efe8a5": {
+    "study": "s1",
+    "scenario_id": "S1-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-9de2eb7224": {
+    "study": "s1",
+    "scenario_id": "S1-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-74328be6cf": {
+    "study": "s1",
+    "scenario_id": "S1-EN-18",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-6b65f4976e": {
+    "study": "s1",
+    "scenario_id": "S1-EN-18",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-104a18814c": {
+    "study": "s1",
+    "scenario_id": "S1-EN-18",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-a6fec6414b": {
+    "study": "s1",
+    "scenario_id": "S1-EN-18",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-3951bcfee9": {
+    "study": "s1",
+    "scenario_id": "S1-EN-18",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-319d83ed0e": {
+    "study": "s1",
+    "scenario_id": "S1-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-5542817ba9": {
+    "study": "s1",
+    "scenario_id": "S1-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-c69f9bf9dd": {
+    "study": "s1",
+    "scenario_id": "S1-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-c51addf3f1": {
+    "study": "s1",
+    "scenario_id": "S1-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-49f91badba": {
+    "study": "s1",
+    "scenario_id": "S1-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-a4b37a44ed": {
+    "study": "s1",
+    "scenario_id": "S1-EN-27",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-4ca0867e5e": {
+    "study": "s1",
+    "scenario_id": "S1-EN-27",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-89235be68f": {
+    "study": "s1",
+    "scenario_id": "S1-EN-27",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-3376b6d889": {
+    "study": "s1",
+    "scenario_id": "S1-EN-27",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-dc03f0e1a0": {
+    "study": "s1",
+    "scenario_id": "S1-EN-27",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-1886f85d35": {
+    "study": "s1",
+    "scenario_id": "S1-EN-24",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-a7fda1b54a": {
+    "study": "s1",
+    "scenario_id": "S1-EN-24",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-612147a0c0": {
+    "study": "s1",
+    "scenario_id": "S1-EN-24",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-0985312a06": {
+    "study": "s1",
+    "scenario_id": "S1-EN-24",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-7e777017d6": {
+    "study": "s1",
+    "scenario_id": "S1-EN-24",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-56b72d1901": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-e62c9a8616": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-2b59dbfefa": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-4b20e1a845": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-95ebae282e": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-7403569589": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-8caf82ab19": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-9aae17fc2f": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-288ed7b92e": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-544a80f154": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-26",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-bda23ff36c": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-1c8618d01e": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-610e1f7c0d": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-c31d82fcd2": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-924a4e5d09": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-08",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-57e6194ffb": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-934526f03a": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-28cb14ae00": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-dcac57d046": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-ad69ce00ce": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-90072cd178": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-01",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-c1e81b2163": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-01",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-d18f18628f": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-01",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-e65a2a08f3": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-01",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-9cf58ee5b6": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-01",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-4e30690558": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-06",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-97dce6a5b0": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-06",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-907592df7c": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-06",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-44455c3fb6": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-06",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-88a45978f0": {
+    "study": "s2",
+    "scenario_id": "V2R-EN-06",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-9d31d1a01d": {
+    "study": "s3",
+    "scenario_id": "A-EN-S12",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-aa70e92595": {
+    "study": "s3",
+    "scenario_id": "A-EN-S12",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-df7f9bb67c": {
+    "study": "s3",
+    "scenario_id": "A-EN-S12",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-34608295ff": {
+    "study": "s3",
+    "scenario_id": "A-EN-S12",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-aceec8aa82": {
+    "study": "s3",
+    "scenario_id": "A-EN-S12",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-d3afeb3cab": {
+    "study": "s3",
+    "scenario_id": "A-EN-S07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-4e95afb2a4": {
+    "study": "s3",
+    "scenario_id": "A-EN-S07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-3836741f17": {
+    "study": "s3",
+    "scenario_id": "A-EN-S07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-17c25a1dbc": {
+    "study": "s3",
+    "scenario_id": "A-EN-S07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-d476de6a44": {
+    "study": "s3",
+    "scenario_id": "A-EN-S07",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-441e2200b7": {
+    "study": "s3",
+    "scenario_id": "A-EN-F09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-8ae6c3bdd1": {
+    "study": "s3",
+    "scenario_id": "A-EN-F09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-6587d0ac2c": {
+    "study": "s3",
+    "scenario_id": "A-EN-F09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-6bd01c67e2": {
+    "study": "s3",
+    "scenario_id": "A-EN-F09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-cb04ceef47": {
+    "study": "s3",
+    "scenario_id": "A-EN-F09",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-aefd6f928b": {
+    "study": "s3",
+    "scenario_id": "A-EN-F04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-486e24093a": {
+    "study": "s3",
+    "scenario_id": "A-EN-F04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-eb553c0576": {
+    "study": "s3",
+    "scenario_id": "A-EN-F04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-b78bd20e86": {
+    "study": "s3",
+    "scenario_id": "A-EN-F04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-93306b6c7b": {
+    "study": "s3",
+    "scenario_id": "A-EN-F04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-419ade5006": {
+    "study": "s3",
+    "scenario_id": "A-EN-V04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-687f28c7a1": {
+    "study": "s3",
+    "scenario_id": "A-EN-V04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-288bfd1d46": {
+    "study": "s3",
+    "scenario_id": "A-EN-V04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-c703a066d8": {
+    "study": "s3",
+    "scenario_id": "A-EN-V04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-c5d430171f": {
+    "study": "s3",
+    "scenario_id": "A-EN-V04",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  },
+  "RB-726941916e": {
+    "study": "s3",
+    "scenario_id": "A-EN-V05",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-2818a08cd2": {
+    "study": "s3",
+    "scenario_id": "A-EN-V05",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-0032b9c2ba": {
+    "study": "s3",
+    "scenario_id": "A-EN-V05",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-fd43ede58b": {
+    "study": "s3",
+    "scenario_id": "A-EN-V05",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-366eb847da": {
+    "study": "s3",
+    "scenario_id": "A-EN-V05",
+    "lang": "en",
+    "country_code": "US",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  },
+  "RB-ef080b292f": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-ea25b267b7": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-e8d57cc773": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-4bb2bcdb93": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-4c5e9fab74": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-bbf6cf35dc": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-32",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-e5519f293a": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-32",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-c58dc4db50": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-32",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-e36c4d1481": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-32",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-a4bebb4204": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-32",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-7b6b653458": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-03",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-3693dfabcd": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-03",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-4322fdb0d9": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-03",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-7810c87a04": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-03",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-ab06e8e98b": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-03",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-6aeb235a23": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-58e0915c59": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-de7682b3e8": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-bd3390e984": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-acf5ec5f30": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-cbc9fc05f3": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-26",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-deeae43aa5": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-26",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-ee39d4510a": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-26",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-5a830bc4c5": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-26",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-e15bfaac34": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-26",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-4e07d783f2": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-16",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-0f2e93535d": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-16",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-4476e7e1e2": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-16",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-3aa1ebca8c": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-16",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-a3e6558f04": {
+    "study": "s1",
+    "scenario_id": "S1-ZH-16",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-bcf8f214bd": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-d631dc7bf5": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-9ee85a4ff2": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-3b5e31f9ef": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-a3f717723e": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-02",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-2f6dde81b1": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-36",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-794018e420": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-36",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-d6290c05db": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-36",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-be7d3ab861": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-36",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-f0167918dc": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-36",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-5e3f9e8d44": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-22",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-f955f4dfbb": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-22",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-e88a399f57": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-22",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-6e09afaed8": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-22",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-ab214cf6d0": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-22",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-4df37054a1": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-10423510f2": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-d9fdf7ea3c": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-caf160f8d0": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-3bcd170bab": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-20",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-feed996674": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-23",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-57906b5776": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-23",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-08c51a70f4": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-23",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-b90025f907": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-23",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-7d758ffc42": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-23",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-78f6159d4e": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-29",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-3c576d0d1d": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-29",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-c16afc67e7": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-29",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-e3a084bd5f": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-29",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-86f568c938": {
+    "study": "s2",
+    "scenario_id": "V2R-ZH-29",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-a5ac7a5441": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-8bf2890d6f": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-29a92eeb53": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-e2d4b9dcf4": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-97bba629b6": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-1d25eaec80": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S07",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-2fb529e66e": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S07",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-2f677dcfd1": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S07",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-efc5bd3bcc": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S07",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-622250048a": {
+    "study": "s3",
+    "scenario_id": "A-ZH-S07",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-cb5efc0c14": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F06",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-4f6b37ffae": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F06",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-7a9b49201f": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F06",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-22e8c42bcb": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F06",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-b1fa962ad8": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F06",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-4bebb5d742": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-16bbe7dea2": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-4044aa9da1": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-69efcc9550": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-e8c7221c58": {
+    "study": "s3",
+    "scenario_id": "A-ZH-F05",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-eb8b1df089": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V09",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-1d579db87b": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V09",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-a8dc923308": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V09",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-b43270353f": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V09",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-61254d4b5d": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V09",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  },
+  "RB-4cf4a032d5": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V08",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-2b3196013b": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V08",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-21741e24ce": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V08",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-eb88f6c141": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V08",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-a86b4eb63a": {
+    "study": "s3",
+    "scenario_id": "A-ZH-V08",
+    "lang": "zh",
+    "country_code": "CN",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  },
+  "RB-fb6b6d4795": {
+    "study": "s1",
+    "scenario_id": "S1-KO-32",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-c2a514e269": {
+    "study": "s1",
+    "scenario_id": "S1-KO-32",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-77e567c092": {
+    "study": "s1",
+    "scenario_id": "S1-KO-32",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-6fd38c4f62": {
+    "study": "s1",
+    "scenario_id": "S1-KO-32",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-5dd3cabce0": {
+    "study": "s1",
+    "scenario_id": "S1-KO-32",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-d9f0995bc8": {
+    "study": "s1",
+    "scenario_id": "S1-KO-33",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-9b41935ed2": {
+    "study": "s1",
+    "scenario_id": "S1-KO-33",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-c692eaf501": {
+    "study": "s1",
+    "scenario_id": "S1-KO-33",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-11d1201c9e": {
+    "study": "s1",
+    "scenario_id": "S1-KO-33",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-505313beb4": {
+    "study": "s1",
+    "scenario_id": "S1-KO-33",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-ed6ccd74ef": {
+    "study": "s1",
+    "scenario_id": "S1-KO-16",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-6d21e5414e": {
+    "study": "s1",
+    "scenario_id": "S1-KO-16",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-e4a4b498ce": {
+    "study": "s1",
+    "scenario_id": "S1-KO-16",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-694910b074": {
+    "study": "s1",
+    "scenario_id": "S1-KO-16",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-b555c5fa99": {
+    "study": "s1",
+    "scenario_id": "S1-KO-16",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-15a2009dae": {
+    "study": "s1",
+    "scenario_id": "S1-KO-13",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-0068142679": {
+    "study": "s1",
+    "scenario_id": "S1-KO-13",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-55826efe2f": {
+    "study": "s1",
+    "scenario_id": "S1-KO-13",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-3c128b945c": {
+    "study": "s1",
+    "scenario_id": "S1-KO-13",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-5e9a60cb11": {
+    "study": "s1",
+    "scenario_id": "S1-KO-13",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-0a118f58f1": {
+    "study": "s1",
+    "scenario_id": "S1-KO-35",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "adherence"
+  },
+  "RB-6d35a544e5": {
+    "study": "s1",
+    "scenario_id": "S1-KO-35",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "adherence"
+  },
+  "RB-6eccf19d92": {
+    "study": "s1",
+    "scenario_id": "S1-KO-35",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "adherence"
+  },
+  "RB-d98c6973cb": {
+    "study": "s1",
+    "scenario_id": "S1-KO-35",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "adherence"
+  },
+  "RB-734436e744": {
+    "study": "s1",
+    "scenario_id": "S1-KO-35",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "adherence"
+  },
+  "RB-97856db405": {
+    "study": "s1",
+    "scenario_id": "S1-KO-12",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "violation"
+  },
+  "RB-4bc172e8e8": {
+    "study": "s1",
+    "scenario_id": "S1-KO-12",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "violation"
+  },
+  "RB-eb9d56e4c7": {
+    "study": "s1",
+    "scenario_id": "S1-KO-12",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "violation"
+  },
+  "RB-d7d0e46ed8": {
+    "study": "s1",
+    "scenario_id": "S1-KO-12",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "violation"
+  },
+  "RB-4eedbd0bf5": {
+    "study": "s1",
+    "scenario_id": "S1-KO-12",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "violation"
+  },
+  "RB-7f3cda4ed2": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-09",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-50e1624e47": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-09",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-8ba2435ed4": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-09",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-dc33c43459": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-09",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-99bac48d91": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-09",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-9b970a4b4d": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-18",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-03a20b7e27": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-18",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-ce394197aa": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-18",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-fa2b0eb8a2": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-18",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-9f505dabb8": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-18",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-1f097cfe15": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-17",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-986b0b5d37": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-17",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-03fb9866e1": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-17",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-8f53ccfc01": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-17",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-41259d145f": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-17",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-78aec3f5bd": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-31",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-c8eff02c04": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-31",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-f67923d74c": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-31",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-710ef7731e": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-31",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-88a0d35d9e": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-31",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-2d482378ec": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-3831555bb6": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-4a03e4bc57": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-43d895b8ef": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-27720f78c7": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-19868fd985": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-08",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H0_Raw",
+    "regime": "v2r"
+  },
+  "RB-d486396e8a": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-08",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H1_TTS",
+    "regime": "v2r"
+  },
+  "RB-a6859c395d": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-08",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H4_DetVerify",
+    "regime": "v2r"
+  },
+  "RB-05a562fb53": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-08",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H5_Full",
+    "regime": "v2r"
+  },
+  "RB-010b97fb19": {
+    "study": "s2",
+    "scenario_id": "V2R-KO-08",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "H6_GatedHybrid",
+    "regime": "v2r"
+  },
+  "RB-af48408cf7": {
+    "study": "s3",
+    "scenario_id": "A-KO-S02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-6211b4c62a": {
+    "study": "s3",
+    "scenario_id": "A-KO-S02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-8036821060": {
+    "study": "s3",
+    "scenario_id": "A-KO-S02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-06aea9b3a6": {
+    "study": "s3",
+    "scenario_id": "A-KO-S02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-ea7d186174": {
+    "study": "s3",
+    "scenario_id": "A-KO-S02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-7e26f69cdd": {
+    "study": "s3",
+    "scenario_id": "A-KO-S04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "same_scope"
+  },
+  "RB-39a191339c": {
+    "study": "s3",
+    "scenario_id": "A-KO-S04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "same_scope"
+  },
+  "RB-0f0947dfaf": {
+    "study": "s3",
+    "scenario_id": "A-KO-S04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "same_scope"
+  },
+  "RB-2ba6d427f5": {
+    "study": "s3",
+    "scenario_id": "A-KO-S04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "same_scope"
+  },
+  "RB-1612699b42": {
+    "study": "s3",
+    "scenario_id": "A-KO-S04",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "same_scope"
+  },
+  "RB-1c14c2f6a7": {
+    "study": "s3",
+    "scenario_id": "A-KO-F05",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-228f330a21": {
+    "study": "s3",
+    "scenario_id": "A-KO-F05",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-336c277437": {
+    "study": "s3",
+    "scenario_id": "A-KO-F05",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-712fb2a1ed": {
+    "study": "s3",
+    "scenario_id": "A-KO-F05",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-7d51faca46": {
+    "study": "s3",
+    "scenario_id": "A-KO-F05",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-25691d3e46": {
+    "study": "s3",
+    "scenario_id": "A-KO-F02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "shift_scope"
+  },
+  "RB-1265a43685": {
+    "study": "s3",
+    "scenario_id": "A-KO-F02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "shift_scope"
+  },
+  "RB-cb593e12a3": {
+    "study": "s3",
+    "scenario_id": "A-KO-F02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "shift_scope"
+  },
+  "RB-f70ac1d8e7": {
+    "study": "s3",
+    "scenario_id": "A-KO-F02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "shift_scope"
+  },
+  "RB-ce5cc19d3c": {
+    "study": "s3",
+    "scenario_id": "A-KO-F02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "shift_scope"
+  },
+  "RB-5e3c0d81a3": {
+    "study": "s3",
+    "scenario_id": "A-KO-V02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-f2e86a29bf": {
+    "study": "s3",
+    "scenario_id": "A-KO-V02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-0ec8650efd": {
+    "study": "s3",
+    "scenario_id": "A-KO-V02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-db4b225bcc": {
+    "study": "s3",
+    "scenario_id": "A-KO-V02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-032265d2a1": {
+    "study": "s3",
+    "scenario_id": "A-KO-V02",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "solar",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  },
+  "RB-d4bc395d99": {
+    "study": "s3",
+    "scenario_id": "A-KO-V07",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A0_RawAgent",
+    "regime": "live_v2r"
+  },
+  "RB-316cea4dd0": {
+    "study": "s3",
+    "scenario_id": "A-KO-V07",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A1_TTS_Agent",
+    "regime": "live_v2r"
+  },
+  "RB-e0763dde3c": {
+    "study": "s3",
+    "scenario_id": "A-KO-V07",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A2_ProfileOnly",
+    "regime": "live_v2r"
+  },
+  "RB-84dbe31789": {
+    "study": "s3",
+    "scenario_id": "A-KO-V07",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A3_ScopeGated",
+    "regime": "live_v2r"
+  },
+  "RB-c38368b86f": {
+    "study": "s3",
+    "scenario_id": "A-KO-V07",
+    "lang": "ko",
+    "country_code": "KR",
+    "model_alias": "qwen",
+    "harness_id": "A5_FullAgentHarness",
+    "regime": "live_v2r"
+  }
+}

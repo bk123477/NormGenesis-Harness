@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+Agent Harness & Overall [95\% CI] & Same & Shift & Shift OT$\downarrow$ & Live V2R & V2R Rec. & DetMCR & FullMCR & NRA & $\Delta_{\text{R2R}}$ & \$/1k \\
+\midrule
+\texttt{A0\_Raw} & 4.829 [4.79, 4.87] & 4.92 & 4.89 & 0.0\% & 4.68 & 4.65 & 89.3\% & 87.0\% & -- & -- & 0.08 \\
+\texttt{A1\_TTS} & 4.829 [4.79, 4.87] & 4.92 & 4.90 & 1.4\% & 4.67 & 4.63 & 92.6\% & 89.8\% & -- & -- & 0.21 \\
+\texttt{A2\_Profile} & 4.598 [4.51, 4.68] & 4.90 & 4.36 & 15.3\% & 4.54 & 4.51 & 86.1\% & 76.8\% & -- & -- & 0.13 \\
+\texttt{A3\_ScopeGate} & 4.817 [4.78, 4.86] & 4.90 & 4.86 & 2.8\% & 4.69 & 4.66 & 93.5\% & 91.7\% & 55.6\% & -42.5pp & 0.17 \\
+\texttt{A4\_RegLock} & 4.809 [4.76, 4.85] & 4.91 & 4.88 & 2.8\% & 4.64 & 4.63 & 94.4\% & 92.1\% & 57.4\% & -39.8pp & 0.17 \\
+\texttt{A5\_Full} & 4.845 [4.81, 4.88] & 4.90 & 4.90 & 2.1\% & 4.73 & 4.74 & 95.4\% & 94.9\% & 56.8\% & -42.7pp & 0.22 \\
+\bottomrule
+\end{tabular}}
+\caption{Study~3 (Online runtime norm-adaptive agent across EN-US, ZH-CN, and KO-KR; $N=108$ scenarios $\times$ 2 primary models per row). Shift OT is binary overtransfer rate ($\downarrow$); NRA is explicit Norm Recognition Accuracy; $\Delta_{\text{R2R}}=\text{NRA}-\text{NRF}$ measures the recognition-to-realization gap.}
+\label{tab:study3-agent}
+\end{table*}

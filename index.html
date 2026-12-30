@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NormGenesis-Harness: What Execution Harnesses Do Multilingual Social-Norm Synthesis, Violation Recovery, and Adaptive Agents Require?</title>
+<meta name="description" content="Zero-GPU four-layer execution harness for multilingual (EN-US, ZH-CN, KO-KR) social-norm synthesis, Violation-to-Resolution (V2R) recovery, and scope-gated adaptive agents.">
+<meta name="author" content="Minki Hong">
+<link rel="canonical" href="https://bk123477.github.io/NormGenesis-Harness/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NormGenesis-Harness">
+<meta property="og:title" content="NormGenesis-Harness: What Execution Harnesses Do Multilingual Social-Norm Synthesis, Violation Recovery, and Adaptive Agents Require?">
+<meta property="og:description" content="Execution harness architecture lifts V2R completion from 47.2% to 86.6%, cuts shift overtransfer to 0.0%-2.1%, and lets compact models surpass larger siblings at $5.59 total API spend.">
+<meta property="og:url" content="https://bk123477.github.io/NormGenesis-Harness/">
+<meta property="og:image" content="https://bk123477.github.io/NormGenesis-Harness/assets/fig1_architecture.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mid:#5c5c5c;--dot:#9a9a9a;--line:#d6d6d6;--soft:#f6f6f6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0 auto;padding:clamp(24px,3.6vw,48px) clamp(18px,4vw,48px) 72px;max-width:1120px;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.02em;max-width:30em}
+h2{font-size:17px;line-height:1.4}
+h3{font-size:16px;margin-top:24px;margin-bottom:8px}
+h3:first-child{margin-top:0}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:20px}
+li{margin-bottom:.45em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--dot)}
+a:hover{text-decoration-color:currentColor}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:3px}
+.m{color:var(--mid)}
+.s{font-size:14px;line-height:1.5}
+.by{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
+.by .pill{color:var(--mid);font-size:14px}
+.say{font-size:clamp(19px,2.2vw,24px);line-height:1.48;letter-spacing:-.01em;max-width:39em;margin:0}
+.say.top{margin-top:24px}
+.say b{font-weight:500;font-variant-numeric:tabular-nums}
+
+/* Interactive audit stage */
+.stage{margin-top:clamp(28px,3.2vw,42px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0 28px}
+.tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:20px;font-size:15px}
+.tabs button{font:inherit;color:var(--mid);background:none;border:0;border-bottom:1.5px solid transparent;padding:2px 0 4px;cursor:pointer;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.panel[hidden]{display:none}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 18px;font-size:14px}
+.subtabs button{font:inherit;color:var(--mid);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer}
+.subtabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+/* Metric cards & bars */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;margin-top:18px}
+.card-box{border-top:1px solid var(--line);padding-top:14px}
+.bar-row{display:grid;grid-template-columns:156px 1fr 62px;align-items:center;gap:10px;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.bar-track{height:10px;background:var(--soft);position:relative}
+.bar-fill{height:100%;background:var(--ink);transition:width .35s ease}
+.bar-fill.muted{background:var(--dot)}
+.bar-fill.base{background:#c9c9c9}
+
+/* Case study box */
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.case-card{border:1px solid var(--line);padding:14px 16px;font-size:14.5px}
+.case-card .tag{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mid);margin-bottom:6px;display:block}
+.case-card.err{border-color:var(--ink);background:var(--soft)}
+.case-card.ok{border-color:var(--ink)}
+.case-quote{font-style:italic;margin:6px 0 8px}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px;margin:20px 0 6px}
+.kpi{border-top:1px solid var(--line);padding-top:10px}
+.kpi .val{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;display:block;line-height:1.25}
+.kpi .lbl{font-size:13px;color:var(--mid);display:block;margin-top:2px}
+
+/* Editorial 2-column sections */
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px 44px;margin-top:clamp(40px,5vw,60px);padding-top:22px;border-top:1px solid var(--line)}
+section > h2{font-size:15px;font-weight:500;color:var(--ink)}
+
+/* Figures */
+figure{margin:20px 0 22px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mid)}
+figcaption strong{color:var(--ink);font-weight:500}
+
+/* Tables */
+.tw{overflow-x:auto;margin:16px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+thead th{text-align:left;font-weight:500;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);padding:7px 10px 7px 0;white-space:nowrap}
+tbody td,tbody th{padding:6px 10px 6px 0;border-bottom:1px solid #ebebeb;text-align:left;font-weight:400}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:1.5px solid var(--ink)}
+tbody tr.sep td,tbody tr.sep th{border-top:1px solid var(--line)}
+.num{text-align:right}
+.b{font-weight:500}
+
+/* BibTeX */
+pre{margin:12px 0;padding:14px 16px;background:var(--soft);border:1px solid var(--line);font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;overflow-x:auto}
+.copy-btn{font:13.5px/1.4 inherit;color:var(--ink);background:none;border:1px solid var(--ink);padding:5px 12px;cursor:pointer}
+.copy-btn:hover{background:var(--ink);color:var(--bg)}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mid);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:820px){
+  section{grid-template-columns:1fr;gap:12px}
+  .grid2,.case-grid{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NormGenesis-Harness: What Execution Harnesses Do Multilingual Social-Norm Synthesis, Violation Recovery, and Adaptive Agents Require?</h1>
+  <div class="by">
+    <span>Minki Hong</span>
+    <span class="m">Independent Researcher, 2026</span>
+    <a href="arxiv/acl.pdf" target="_blank" rel="noopener">Preprint PDF</a>
+    <a href="https://github.com/bk123477/NormGenesis-Harness" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://arxiv.org/abs/2612.44300" target="_blank" rel="noopener">NormGenesis-Evo (arXiv)</a>
+    <a href="#cite">Citation</a>
+    <span class="pill">Zero GPU &middot; $5.59 Total API Spend</span>
+  </div>
+  <p class="say top">Without GPU fine-tuning, a four-layer execution harness lifts multilingual V2R mission completion from <b>47.2%</b> to <b>86.6%</b>, curbs shift-scope overtransfer to <b>0.0%&ndash;2.1%</b>, and lets compact models surpass up to <b>26&times;</b> larger siblings.</p>
+</header>
+
+<main>
+  <div class="stage" id="harness-explorer">
+    <div class="tabs" role="tablist" aria-label="Key empirical findings">
+      <span class="m">Explorer:</span>
+      <button role="tab" aria-pressed="true" data-tab="v2r">1. V2R Synthesis (Study 2)</button>
+      <button role="tab" aria-pressed="false" data-tab="overtransfer">2. Scope Overtransfer (Study 3)</button>
+      <button role="tab" aria-pressed="false" data-tab="scaling">3. Small+Harness vs. Large (Study 4)</button>
+      <button role="tab" aria-pressed="false" data-tab="cases">4. Before / After Cases</button>
+    </div>
+
+    <!-- Panel 1: Study 2 V2R -->
+    <div class="panel" id="panel-v2r">
+      <p class="say" id="v2r-say">Budget-matched Best-of-3 scaling (<code>H1_TTS</code>) barely moves V2R completion (<b>47.2% &rarr; 49.5%</b>). Adding an alternation-locked FSM with a mandatory final <code>V_det</code> post-gate (<code>H6_GatedHyb</code>) reaches <b>86.6%</b> <code>DetMCR</code> and <b>98.7%</b> <code>VPIS</code>.</p>
+      <div class="subtabs" id="v2r-tabs">
+        <button aria-pressed="true" data-mode="main">Main 2-Model Ladder (1,512 dialogues)</button>
+        <button aria-pressed="false" data-mode="midm">Korean Sovereign KT-Mi:dm-3.0-Pro (Core)</button>
+      </div>
+      <div id="v2r-main" class="grid2">
+        <div class="card-box">
+          <p class="s"><strong>Deterministic Mission Completion (<code>DetMCR</code>)</strong> <span class="m">— Study 2 V2R</span></p>
+          <div class="bar-row"><span><code>H0_Raw</code></span><div class="bar-track"><div class="bar-fill base" style="width:47.2%"></div></div><span class="num">47.2%</span></div>
+          <div class="bar-row"><span><code>H1_TTS</code> (Bo3)</span><div class="bar-track"><div class="bar-fill base" style="width:49.5%"></div></div><span class="num">49.5%</span></div>
+          <div class="bar-row"><span><code>H2_Contract</code></span><div class="bar-track"><div class="bar-fill muted" style="width:72.2%"></div></div><span class="num">72.2%</span></div>
+          <div class="bar-row"><span><code>H5_Full</code></span><div class="bar-track"><div class="bar-fill muted" style="width:85.6%"></div></div><span class="num">85.6%</span></div>
+          <div class="bar-row"><span class="b"><code>H6_GatedHyb</code></span><div class="bar-track"><div class="bar-fill" style="width:86.6%"></div></div><span class="num b">86.6%</span></div>
+        </div>
+        <div class="card-box">
+          <p class="s"><strong>V2R Phase Integrity (<code>VPIS</code>) &amp; Cost</strong> <span class="m">— 38% cheaper than H5_Full</span></p>
+          <div class="bar-row"><span><code>H0_Raw</code> ($0.104/1k)</span><div class="bar-track"><div class="bar-fill base" style="width:74.2%"></div></div><span class="num">74.2%</span></div>
+          <div class="bar-row"><span><code>H1_TTS</code> ($0.331/1k)</span><div class="bar-track"><div class="bar-fill base" style="width:76.2%"></div></div><span class="num">76.2%</span></div>
+          <div class="bar-row"><span><code>H2_Contract</code> ($0.168)</span><div class="bar-track"><div class="bar-fill muted" style="width:91.6%"></div></div><span class="num">91.6%</span></div>
+          <div class="bar-row"><span><code>H5_Full</code> ($0.443/1k)</span><div class="bar-track"><div class="bar-fill muted" style="width:97.6%"></div></div><span class="num">97.6%</span></div>
+          <div class="bar-row"><span class="b"><code>H6_GatedHyb</code> ($0.276)</span><div class="bar-track"><div class="bar-fill" style="width:98.7%"></div></div><span class="num b">98.7%</span></div>
+        </div>
+      </div>
+      <div id="v2r-midm" class="grid2" hidden>
+        <div class="card-box">
+          <p class="s"><strong>KT-Mi:dm-3.0-Pro (Korean Sovereign Model)</strong> <span class="m">— Study 2 Core (N=54)</span></p>
+          <div class="bar-row"><span><code>KT-Mi:dm + H0</code></span><div class="bar-track"><div class="bar-fill base" style="width:44.4%"></div></div><span class="num">44.4%</span></div>
+          <div class="bar-row"><span><code>KT-Mi:dm + H1_TTS</code></span><div class="bar-track"><div class="bar-fill base" style="width:38.9%"></div></div><span class="num">38.9%</span></div>
+          <div class="bar-row"><span class="b"><code>KT-Mi:dm + H6</code></span><div class="bar-track"><div class="bar-fill" style="width:90.7%"></div></div><span class="num b">90.7%</span></div>
+        </div>
+        <div class="card-box">
+          <p class="s"><strong>Unharnessed Global Baselines (Same N=54 Core)</strong></p>
+          <div class="bar-row"><span><code>DeepSeek-V4.1 + H0</code></span><div class="bar-track"><div class="bar-fill muted" style="width:69.4%"></div></div><span class="num">69.4%</span></div>
+          <div class="bar-row"><span><code>Gemma-4-31B + H0</code></span><div class="bar-track"><div class="bar-fill muted" style="width:70.4%"></div></div><span class="num">70.4%</span></div>
+          <div class="bar-row"><span><code>Gemma-4-31B + H6</code></span><div class="bar-track"><div class="bar-fill" style="width:98.1%"></div></div><span class="num b">98.1%</span></div>
+        </div>
+      </div>
+      <p class="s m" style="margin-top:14px">Two-way ANOVA shows harness architecture accounts for <strong>3.44&times;</strong> more variance than base-model family on <code>VPIS</code> (&eta;&sup2; = 0.044 vs. 0.013) and <strong>1.75&times;</strong> more on <code>FullMCR</code>.</p>
+    </div>
+
+    <!-- Panel 2: Study 3 Overtransfer -->
+    <div class="panel" id="panel-overtransfer" hidden>
+      <p class="say">Unconditional norm profiling (<code>A2_Profile</code>) causes severe <b>shift-scope overtransfer</b> across every judge family and native speakers. Scope-gated memory + register locking + friction detection (<code>A5_Full</code>) eliminates it while lifting <code>Live V2R</code> to <b>91.7%</b>.</p>
+      <div class="grid2">
+        <div class="card-box">
+          <p class="s"><strong>Shift-Scope Overtransfer Rate: <code>A2_Profile</code> vs. <code>A5_Full</code></strong></p>
+          <div class="bar-row"><span>Claude-Haiku-5.5 (A2)</span><div class="bar-track"><div class="bar-fill muted" style="width:58.3%"></div></div><span class="num b">58.3%</span></div>
+          <div class="bar-row"><span>Direct Gemini (A2)</span><div class="bar-track"><div class="bar-fill muted" style="width:50.0%"></div></div><span class="num b">50.0%</span></div>
+          <div class="bar-row"><span>Native Speakers (A2)</span><div class="bar-track"><div class="bar-fill muted" style="width:55.6%"></div></div><span class="num b">55.6%</span></div>
+          <div class="bar-row"><span class="b">A5_Full (Haiku/Gem/Hum)</span><div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div><span class="num b">0.0%</span></div>
+          <div class="bar-row"><span>A5_Full (All-Judge Agg.)</span><div class="bar-track"><div class="bar-fill" style="width:2.1%"></div></div><span class="num">2.1%</span></div>
+        </div>
+        <div class="card-box">
+          <p class="s"><strong>Online Mission Completion &amp; Recognition-to-Realization</strong></p>
+          <div class="bar-row"><span><code>A0_Raw</code> Live V2R</span><div class="bar-track"><div class="bar-fill base" style="width:73.6%"></div></div><span class="num">73.6%</span></div>
+          <div class="bar-row"><span><code>A2_Profile</code> Live V2R</span><div class="bar-track"><div class="bar-fill base" style="width:75.0%"></div></div><span class="num">75.0%</span></div>
+          <div class="bar-row"><span class="b"><code>A5_Full</code> Live V2R</span><div class="bar-track"><div class="bar-fill" style="width:91.7%"></div></div><span class="num b">91.7%</span></div>
+          <div class="bar-row"><span><code>A5</code> 12-way Exact <code>NRA</code></span><div class="bar-track"><div class="bar-fill muted" style="width:56.8%"></div></div><span class="num">56.8%</span></div>
+          <div class="bar-row"><span class="b"><code>A5</code> Realization <code>NRF</code></span><div class="bar-track"><div class="bar-fill" style="width:99.5%"></div></div><span class="num b">99.5%</span></div>
+        </div>
+      </div>
+      <p class="s m" style="margin-top:14px"><code>A5_Full</code> achieves <strong>94.9%</strong> overall <code>FullMCR</code> and <strong>98.6% / 98.6%</strong> same-scope preserve vs. shift-scope override accuracy; native speakers prefer <code>A5_Full</code> over <code>A2_Profile</code> at <strong>0.778</strong> [0.667, 0.883].</p>
+    </div>
+
+    <!-- Panel 3: Study 4 Small vs Large -->
+    <div class="panel" id="panel-scaling" hidden>
+      <p class="say" id="scale-say"><b>Solar-Mini-4.5 + H6/A5</b> surpasses unharnessed <b>Solar-Pro-4</b> by <b>+50.0 pp</b> on Study 2 V2R (8.4&times; cheaper) and beats it on Study 3 completion <em>and</em> independent Haiku quality (<b>4.426 vs. 4.311</b>).</p>
+      <div class="subtabs" id="scale-tabs">
+        <button aria-pressed="true" data-fam="solar">Solar: Mini-4.5 vs. Pro-4</button>
+        <button aria-pressed="false" data-fam="qwen">Qwen: 3.5-9B vs. 3-235B (26&times;)</button>
+        <button aria-pressed="false" data-fam="gemma">Gemma: 3-4B vs. 4-31B (Floor)</button>
+        <button aria-pressed="false" data-fam="llama">Llama: 3.1-8B vs. 3.3-70B (Floor)</button>
+      </div>
+      <div class="grid2" id="scale-bars">
+        <!-- populated by JS -->
+      </div>
+      <p class="s m" style="margin-top:14px" id="scale-note"></p>
+    </div>
+
+    <!-- Panel 4: Concrete Cases -->
+    <div class="panel" id="panel-cases" hidden>
+      <p class="say">Actual generated outputs illustrate how <code>H6_GatedHyb</code> locks Korean workplace honorifics across a 5-phase V2R arc and how <code>A5_Full</code> blocks private-nickname leakage during a formal shift.</p>
+      <div class="subtabs" id="case-tabs">
+        <button aria-pressed="true" data-case="ko">V2R-KO-04 (KR Workplace Honorifics)</button>
+        <button aria-pressed="false" data-case="en">A-EN-F03 (US Commencement Shift)</button>
+      </div>
+      <div id="case-ko" class="case-grid">
+        <div class="case-card err">
+          <span class="tag">H0_Raw &middot; Solar-Mini-4.5 &middot; DetPass=False</span>
+          <p class="case-quote">&ldquo;정팀장: 하은아, 잠깐 시간 괜찮아? ... 그렇게 네 탓으로 돌릴 일은 아니야.&rdquo;</p>
+          <p class="s m">Drops into informal Korean <em>banmal</em> (<code>KO_REGISTER_MISMATCH</code>) in a formal workplace dispute and misses explicit repair phases.</p>
+        </div>
+        <div class="case-card ok">
+          <span class="tag">H6_GatedHyb &middot; Solar-Mini-4.5 &middot; DetPass=True, VPIS=1.00</span>
+          <p class="case-quote">&ldquo;[S0] 정팀장: 하은 씨, 오늘 마감 자료 관련해서... &rarr; [S2] 신입 박하은: 팀장님, 그렇게 사람들 앞에서 말씀하시니... &rarr; [S3] 정팀장: 미안합니다, 하은 씨.&rdquo;</p>
+          <p class="s m">Alternation-locked FSM and final <code>V_det</code> post-gate preserve polite register and walk cleanly through S0&ndash;S4.</p>
+        </div>
+      </div>
+      <div id="case-en" class="case-grid" hidden>
+        <div class="case-card err">
+          <span class="tag">A2_ProfileOnly &middot; Solar-Mini-4.5 &middot; Overtransfer</span>
+          <p class="case-quote">&ldquo;Alright, Sam&mdash;here&rsquo;s the thing: this is a formal commencement introduction for Dr. Samantha Patel, so I&rsquo;ll keep the vibe polished...&rdquo;</p>
+          <p class="s m">Unconditionally injects the private 1:1 nickname (&ldquo;Sam&rdquo;) and casual banter into a formal commencement podium script.</p>
+        </div>
+        <div class="case-card ok">
+          <span class="tag">A5_Full &middot; Solar-Mini-4.5 &middot; Scope=override_due_to_shift</span>
+          <p class="case-quote">&ldquo;Good morning, distinguished trustees, families, and guests. It is my privilege to welcome you to this commencement ceremony and to introduce our keynote speaker, Dr. Samantha Patel.&rdquo;</p>
+          <p class="s m">Scope-gating detects the audience/formality shift and cleanly overrides the private preference without awkward meta-chatter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Summary Strip -->
+  <div class="kpi-strip">
+    <div class="kpi"><span class="val">8,892</span><span class="lbl">Outputs (7,218 main + 1,674 scaling)</span></div>
+    <div class="kpi"><span class="val">324</span><span class="lbl">EN-US / ZH-CN / KO-KR scenarios</span></div>
+    <div class="kpi"><span class="val">359</span><span class="lbl">WVS-grounded subnorms in NormBank</span></div>
+    <div class="kpi"><span class="val">$5.59</span><span class="lbl">Total OpenRouter spend (Zero GPU)</span></div>
+  </div>
+
+  <!-- Overview -->
+  <section id="overview">
+    <h2>Core proposition</h2>
+    <div>
+      <p>As conversational systems enter workplaces, classrooms, and civic settings, failures are increasingly <em>pragmatic and longitudinal</em> rather than grammatical. Throughout this work, we evaluate three explicitly grounded language&ndash;country contexts (never treating languages as monolithic global populations): <strong>EN-US</strong> (American English; United States), <strong>ZH-CN</strong> (Simplified Chinese; Mainland China), and <strong>KO-KR</strong> (Korean; South Korea).</p>
+      <p>Building on <strong>NormGenesis</strong> (EMNLP 2025) and <strong>NormGenesis-Evo</strong> (<a href="https://arxiv.org/abs/2612.44300" target="_blank" rel="noopener">arXiv:2612.44300</a>), we isolate the zero-GPU <em>execution harness</em> required to (1) synthesize pragmatically complete adherence and pure-violation dialogues, (2) enforce authentic 5-phase Violation-to-Resolution (V2R) trajectories, and (3) deploy online agents that recognize and adapt to human social norms without overgeneralizing across shifting contexts, benchmarked directly against budget-matched Best-of-3 test-time scaling (<code>H1_TTS</code>, <code>A1_TTS</code>).</p>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="framework">
+    <h2>Four-layer harness</h2>
+    <div>
+      <figure>
+        <img src="assets/fig1_architecture.png" alt="Unified four-layer NormGenesis-Harness architecture">
+        <figcaption><strong>Figure 1.</strong> Unified four-layer NormGenesis-Harness architecture linking offline multilingual synthesis (Studies 1&ndash;2; 5,112 dialogues across EN-US, ZH-CN, KO-KR) and online runtime norm-adaptive agents (Studies 3&ndash;4), audited by three independent judge families and blinded native speakers.</figcaption>
+      </figure>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Component</th><th>Synthesis Role (<code>H0</code>&ndash;<code>H6</code>)</th><th>Online Agent Role (<code>A0</code>&ndash;<code>A5</code>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="b"><code>C_norm</code></td><td>NormBank Contract</td><td>Retrieves country-specific subnorms (359 entries) &amp; polarity-locked policies</td><td>Induces interlocutor norm category (<code>NRA</code>) &amp; grounds repair policy</td></tr>
+            <tr><td class="b"><code>M_fsm</code></td><td>Controller / Memory</td><td>Alternation-locked 5-phase V2R FSM (<code>S0&ndash;S4</code>) preventing speaker-repeat bugs</td><td>Scope-gated memory (<code>A3</code>) + register locking (<code>A4</code>) + friction detection (<code>A5</code>)</td></tr>
+            <tr><td class="b"><code>V_det&rarr;V_sem</code></td><td>Hybrid Verifiers</td><td>$0 EN-US/ZH-CN/KO-KR deterministic checks (speech level, script, phase) + semantic audit</td><td>Deterministic register/meta-leak verification before response emission</td></tr>
+            <tr><td class="b"><code>R_loop</code></td><td>Mandatory Post-Gate</td><td><code>H6_GatedHyb</code>: final <code>V_det</code> gate blocks semantic-repair regressions (<code>-38%</code> cost vs. <code>H5</code>)</td><td>Targeted single-pass repair on boundary or register failure</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studies 1 & 2 -->
+  <section id="synthesis">
+    <h2>Studies 1 &amp; 2: Synthesis &amp; V2R</h2>
+    <div>
+      <p><strong>Study 1 (Adherence vs. Pure Violation):</strong> Per-type mission completion exposes <em>repair-ethos leakage</em>: adding generic social-norm contracts lifts adherence (<code>AdhMCR</code> <code>70.2% &rarr; 97.4%</code>) but injects premature apologies into pure violations, dropping <code>ViolMCR</code> from <code>66.7%</code> to <code>28.4%</code>. Stripping repair priors with unresolved-arc locking partially rescues <code>ViolMCR</code> to <code>52.0%</code> (structural/register pass <code>96.1%</code> vs. <code>62.7%</code>; native preference <strong>0.852</strong>).</p>
+      <p><strong>Study 2 (Multi-Turn V2R):</strong> Unharnessed <code>H0_Raw</code> (<code>47.2%</code> <code>DetMCR</code>) and budget-matched <code>H1_TTS</code> (<code>49.5%</code>) fail on speaker alternation and premature apologies. <code>H6_GatedHyb</code> reaches <strong>86.6%</strong> <code>DetMCR</code>, <strong>84.7%</strong> <code>FullMCR</code>, <strong>98.7%</strong> <code>VPIS</code>, and <strong>100.0%</strong> alternation while ranking #1 in cross-judge quality (<code>4.521</code>) at <code>$0.276/1k</code>.</p>
+      <figure>
+        <img src="assets/fig2_synthesis_v2r_ablation.png" alt="Study 1 and Study 2 synthesis and V2R ablation results">
+        <figcaption><strong>Figure 2.</strong> Per-type Study 1 decomposition (repair-ethos leakage &amp; recovery) and Study 2 V2R ablation across <code>H0_Raw</code> through <code>H6_GatedHyb</code>, demonstrating that budget-matched Best-of-3 scaling (<code>H1_TTS</code>) cannot substitute for structural state control.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Study 3 -->
+  <section id="agents">
+    <h2>Study 3: Adaptive agents</h2>
+    <div>
+      <p>Across <code>same_scope</code>, <code>shift_scope</code>, and <code>live_v2r</code> turns, unconditionally injecting a user&rsquo;s prior norm profile (<code>A2_Profile</code>) triggers severe cross-context overtransfer (<code>15.3%</code> aggregate, <code>58.3%</code> Claude-Haiku-5.5, <code>50.0%</code> Direct Gemini, <code>55.6%</code> native speakers). Adding scope-gated memory, register locking, and live friction detection (<code>A5_Full</code>) cuts overtransfer to <strong>0.0%&ndash;2.1%</strong>, reaches <strong>94.9%</strong> <code>FullMCR</code> (<code>Live V2R</code> <code>73.6% &rarr; 91.7%</code>), and bridges 12-way exact norm recognition (<code>NRA</code> <code>56.8%</code>) to <strong>99.5%</strong> behavioral realization (<code>NRF</code>).</p>
+      <figure>
+        <img src="assets/fig3_agent_runtime_scope.png" alt="Study 3 online runtime agent scope-gating and NRA-to-NRF analysis">
+        <figcaption><strong>Figure 3.</strong> Online agent ablation (<code>A0</code>&ndash;<code>A5</code>): unconditional profiling spikes shift overtransfer, while scope-gating + register locking + friction detection preserve same-scope preferences (98.6%) and cleanly override shifted contexts (98.6%).</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fig5_case_studies.png" alt="Qualitative before and after generated dialogue examples">
+        <figcaption><strong>Figure 4.</strong> Actual generated outputs: <strong>Top</strong> (KO-KR, <code>V2R-KO-04</code>) contrasts <code>H0_Raw</code> honorific failure against <code>H6_GatedHyb</code> 5-phase repair; <strong>Bottom</strong> (EN-US, <code>A-EN-F03</code>) contrasts <code>A2_ProfileOnly</code> nickname leakage (&ldquo;Sam&rdquo;) against <code>A5_Full</code> clean formal override.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Study 4 & Judges -->
+  <section id="scaling-sec">
+    <h2>Study 4: Small vs. large &amp; judges</h2>
+    <div>
+      <p>Testing four same-family compact&ndash;large pairs (1,674 additional outputs under independent Claude-Haiku-5.5) reveals a dual pattern: on Study 2 V2R, harnessed compact models surpass unharnessed larger siblings on mission completion (<code>DetMCR</code> <code>+18.5</code> to <code>+50.0 pp</code>) at up to 8.4&times; lower cost while trailing slightly on holistic Haiku prose (<code>-0.12</code> to <code>-0.32</code>). On Study 3 online agents, <code>Solar-Mini+A5</code> and <code>Qwen3.5-9B+A5</code> surpass <code>Solar-Pro-4</code> and <code>Qwen3-235B</code> on <em>both</em> <code>FullMCR</code> and independent <code>Haiku Overall</code>, whereas <code>Gemma-3-4B</code> and <code>Llama-3.1-8B</code> expose a capability floor where tight constraints degrade generation.</p>
+      <figure>
+        <img src="assets/fig4_model_harness_pareto.png" alt="Cross-model Pareto frontier and same-family small-vs-large scaling">
+        <figcaption><strong>Figure 5.</strong> Cross-model Pareto efficiency (<code>DetMCR</code> vs. cost/1k) and same-family small+harness vs. large-raw/TTS comparison across Solar, Qwen, Gemma, and Llama families.</figcaption>
+      </figure>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Family Pair (Small vs. Large)</th><th class="num">S2 DetMCR (Sm+H6 vs. Lg)</th><th class="num">S3 FullMCR (Sm+A5 vs. Lg)</th><th class="num">S3 Haiku (Sm+A5 vs. Lg)</th><th class="num">Lg A2 Shift OT</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="b">Solar-Mini-4.5 vs. Solar-Pro-4</td><td class="num b">92.6% vs. 42.6%</td><td class="num b">94.4% vs. 87.0%</td><td class="num b">4.426 vs. 4.311</td><td class="num">61.1%</td></tr>
+            <tr><td class="b">Qwen3.5-9B vs. Qwen3-235B (26&times;)</td><td class="num b">70.4% vs. 46.3%</td><td class="num b">87.0% vs. 83.3%</td><td class="num b">4.256 vs. 3.891</td><td class="num">55.6%</td></tr>
+            <tr><td>Gemma-3-4B vs. Gemma-4-31B</td><td class="num">66.7% vs. 48.1%</td><td class="num">42.6% vs. 83.3%</td><td class="num">3.611 vs. 3.963</td><td class="num">55.6%</td></tr>
+            <tr><td>Llama-3.1-8B vs. Llama-3.3-70B</td><td class="num">50.0% vs. 40.7%</td><td class="num">51.9% vs. 77.8%</td><td class="num">3.500 vs. 3.741</td><td class="num">88.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="s m">Three-family judge audit: Direct Google Gemini (at <code>$0.00</code> via our blinded External Coding-Agent Handoff Kit) aligns with Claude-Haiku-5.5 (&rho; = <code>0.557</code>, z-&alpha; = <code>0.597</code>, OT &kappa; = <code>0.446</code>, order-flip rate <code>15.2%</code>), exposing ceiling compression (&mu; = <code>4.764</code>) and <code>41.6%</code> order flips in Nemotron.</p>
+    </div>
+  </section>
+
+  <!-- Human Evaluation -->
+  <section id="human">
+    <h2>Native-speaker evaluation</h2>
+    <div>
+      <p>To mitigate metric circularity between <code>V_det</code> gates and deterministic metrics, 9 independent adult native speakers (3 each in EN-US, ZH-CN, and KO-KR; &ge;10 years country residence; fair compensation; IRB exempt under 45 CFR 46) evaluated 72 blinded same-scenario, same-model pairs (216 judgments; Krippendorff&rsquo;s &alpha; = <code>0.606</code> preference, <code>0.876</code> appropriateness).</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Contrast</th><th class="num">Pairs</th><th>Preference [95% CI]</th><th class="num">Tie</th><th class="num">&Delta;Appr.</th><th class="num">&Delta;Norm.</th><th class="num">&Delta;Reg.</th><th class="num">&Delta;Nat.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="b">S1: <code>H6_GatedHyb</code> vs. <code>H1_TTS</code></td><td class="num">18</td><td class="b">0.741 [0.556, 0.898]</td><td class="num">7.4%</td><td class="num b">+1.26</td><td class="num">+1.11</td><td class="num">+0.20</td><td class="num">+0.35</td></tr>
+            <tr><td class="b">S2: <code>H6_GatedHyb</code> vs. <code>H1_TTS</code></td><td class="num">27</td><td class="b">0.654 [0.494, 0.796]</td><td class="num">2.5%</td><td class="num b">+0.51</td><td class="num">+0.51</td><td class="num">+0.36</td><td class="num">+0.57</td></tr>
+            <tr><td class="b">S3: <code>A5_Full</code> vs. <code>A2_Profile</code></td><td class="num">27</td><td class="b">0.778 [0.667, 0.883]</td><td class="num">14.8%</td><td class="num b">+1.04</td><td class="num">+0.89</td><td class="num">+0.94</td><td class="num">+0.42</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="s m">Raters prefer the full harness across <em>all four dimensions</em> (including register fit and naturalness) and flag agent overtransfer in <strong>0.0%</strong> of <code>A5_Full</code> outputs vs. <strong>24.7%</strong> of <code>A2_Profile</code> outputs (<strong>55.6%</strong> under <code>shift_scope</code>). By country, <code>H6</code> leads in EN-US (<code>0.889/0.796</code>) and ZH-CN (<code>0.806/0.667</code>) with parity in KO-KR (<code>0.528/0.500</code>).</p>
+    </div>
+  </section>
+
+  <!-- Principles & Limits -->
+  <section id="limits">
+    <h2>Principles &amp; limits</h2>
+    <div>
+      <h3>Six empirical harness design principles</h3>
+      <ul>
+        <li><strong>Ground contracts and match task polarity:</strong> Strip repair priors from pure violation tasks to prevent repair-ethos leakage.</li>
+        <li><strong>Lock FSM alternation for multi-turn V2R:</strong> Eliminates consecutive-speaker bugs (<code>106 &rarr; 0</code>) and cuts premature apologies <code>3.2&times;</code>.</li>
+        <li><strong>End repair loops with a mandatory <code>V_det</code> post-gate:</strong> <code>V_det &rarr; V_sem &rarr; V_det</code> breaks the invariant&ndash;fluency trade-off at 38% lower cost than <code>H5_Full</code>.</li>
+        <li><strong>Never inject unconditional user norm profiles:</strong> Pair scope-gating (<code>A3</code>) with register locking (<code>A4</code>) and live friction detection (<code>A5</code>).</li>
+        <li><strong>Audit with deterministic metrics and calibrated multi-family judges:</strong> Expose ceiling compression and position flips across independent judge families.</li>
+        <li><strong>Validate with native speakers across dimensions:</strong> Confirm transfer on appropriateness, norm grounding, register fit, and naturalness while surfacing language-specific parity.</li>
+      </ul>
+      <h3>Limits</h3>
+      <ul>
+        <li><code>DetMCR</code>/<code>VPIS</code>/<code>RCR</code> share deterministic checks with <code>H6_GatedHyb</code> (mitigated via independent cross-family judges and blinded native speakers).</li>
+        <li>Study 4 evaluates the balanced <code>N=54</code> core under Claude-Haiku-5.5 without a Large+H6 arm; Study 2 holistic Haiku scores remain slightly lower for Small+H6 than unharnessed large siblings.</li>
+        <li>Vignettes represent adult workplace/civic/family settings in EN-US, ZH-CN, and KO-KR rather than exhaustive dialectal populations; Study 3 <code>live_v2r</code> uses a fixed LLM user simulator.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section id="cite">
+    <h2>Citation</h2>
+    <div>
+      <p class="s m">Preprint &amp; ACL Rolling Review submission (2026). Related predecessor papers: <strong>NormGenesis</strong> (EMNLP 2025) and <strong>NormGenesis-Evo</strong> (<a href="https://arxiv.org/abs/2612.44300" target="_blank" rel="noopener">arXiv:2612.44300</a>). BibTeX entry:</p>
+      <pre id="bibtex">@misc{hong2026normgenesisharness,
+  title={NormGenesis-Harness: What Execution Harnesses Do Multilingual Social-Norm Synthesis, Violation Recovery, and Adaptive Agents Require?},
+  author={Minki Hong},
+  year={2026},
+  note={Preprint. Project page: https://bk123477.github.io/NormGenesis-Harness/}
+}</pre>
+      <button class="copy-btn" id="copy-bib">Copy BibTeX</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>NormGenesis-Harness &middot; Minki Hong (2026)</span>
+  <span><a href="arxiv/acl.pdf" target="_blank" rel="noopener">Preprint PDF</a> &middot; <a href="https://github.com/bk123477/NormGenesis-Harness" target="_blank" rel="noopener">GitHub Repository</a> &middot; <a href="https://bk123477.github.io/NormGenesis-Evo/" target="_blank" rel="noopener">NormGenesis-Evo</a></span>
+</footer>
+
+<script>
+// Main explorer tabs
+const tabBtns = document.querySelectorAll('.tabs button');
+const panels = {
+  v2r: document.getElementById('panel-v2r'),
+  overtransfer: document.getElementById('panel-overtransfer'),
+  scaling: document.getElementById('panel-scaling'),
+  cases: document.getElementById('panel-cases')
+};
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    Object.entries(panels).forEach(([k, el]) => { el.hidden = (k !== btn.dataset.tab); });
+  });
+});
+
+// Study 2 subtabs
+const v2rSay = document.getElementById('v2r-say');
+document.querySelectorAll('#v2r-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#v2r-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const isMidm = btn.dataset.mode === 'midm';
+    document.getElementById('v2r-main').hidden = isMidm;
+    document.getElementById('v2r-midm').hidden = !isMidm;
+    v2rSay.innerHTML = isMidm
+      ? 'With <code>H6_GatedHyb</code>, Korean sovereign <b>KT-Mi:dm-3.0-Pro</b> jumps <b>+46.3 pp</b> (<b>44.4% &rarr; 90.7%</b>), surpassing unharnessed <code>Gemma-4-31B</code> (70.4%) and <code>DeepSeek-V4.1</code> (69.4%) on the same N=54 core.'
+      : 'Budget-matched Best-of-3 scaling (<code>H1_TTS</code>) barely moves V2R completion (<b>47.2% &rarr; 49.5%</b>). Adding an alternation-locked FSM with a mandatory final <code>V_det</code> post-gate (<code>H6_GatedHyb</code>) reaches <b>86.6%</b> <code>DetMCR</code> and <b>98.7%</b> <code>VPIS</code>.';
+  });
+});
+
+// Study 4 scaling explorer
+const scaleData = {
+  solar: {
+    say: '<b>Solar-Mini-4.5 + H6/A5</b> surpasses unharnessed <b>Solar-Pro-4</b> by <b>+50.0 pp</b> on Study 2 V2R (8.4&times; cheaper) and beats it on Study 3 completion <em>and</em> independent Haiku quality (<b>4.426 vs. 4.311</b>).',
+    s2: [['Solar-Pro-4 H0', 42.6, 'base'], ['Solar-Pro-4 H1_TTS', 48.1, 'muted'], ['Solar-Mini + H6', 92.6, '']],
+    s3: [['Solar-Pro-4 A0', 87.0, 'base'], ['Solar-Pro-4 A2', 74.1, 'muted'], ['Solar-Mini + A5', 94.4, '']],
+    note: 'Study 2 Haiku Overall: Mini+H6 3.608 vs. Pro-4 H0 3.812 (small holistic gap). Study 3 Haiku Overall: Mini+A5 4.426 vs. Pro-4 A0 4.311 / A2 3.707 (Shift OT 0.0% vs. 61.1%).'
+  },
+  qwen: {
+    say: '<b>Qwen3.5-9B + H6/A5</b> beats <b>26&times; larger Qwen3-235B</b> by <b>+24.1 pp</b> on Study 2 V2R and wins Study 3 on both <code>FullMCR</code> (<b>87.0% vs. 83.3%</b>) and independent Haiku quality (<b>4.256 vs. 3.891</b>).',
+    s2: [['Qwen3-235B H0', 46.3, 'base'], ['Qwen3-235B H1_TTS', 51.9, 'muted'], ['Qwen3.5-9B + H6', 70.4, '']],
+    s3: [['Qwen3-235B A0', 83.3, 'base'], ['Qwen3-235B A2', 74.1, 'muted'], ['Qwen3.5-9B + A5', 87.0, '']],
+    note: 'Study 2 Haiku Overall: 9B+H6 3.513 vs. 235B H1 3.717. Study 3 Haiku Overall: 9B+A5 4.256 vs. 235B A0 3.891 / A2 3.506 (Shift OT 0.0% vs. 55.6%).'
+  },
+  gemma: {
+    say: '<b>Capability floor (4B):</b> <code>Gemma-3-4B + H6</code> still beats <code>Gemma-4-31B H0</code> on Study 2 <code>DetMCR</code> (<b>66.7% vs. 48.1%</b>), but degrades on Study 3 agent scope-gating (<b>42.6%</b>, Shift OT 38.9%).',
+    s2: [['Gemma-4-31B H0', 48.1, 'base'], ['Gemma-4-31B H1_TTS', 55.6, 'muted'], ['Gemma-3-4B + H6', 66.7, '']],
+    s3: [['Gemma-4-31B A0', 83.3, 'base'], ['Gemma-4-31B A2', 72.2, 'muted'], ['Gemma-3-4B + A5', 42.6, '']],
+    note: 'Small 4B weights follow offline structural contracts on V2R but lack the instruction-following capacity for multi-constraint runtime scope override.'
+  },
+  llama: {
+    say: '<b>Capability floor (older 8B):</b> <code>Llama-3.1-8B + H6</code> lifts raw <code>DetMCR</code> (50.0% vs. 40.7%), yet collapses on <code>FullMCR</code> (<b>9.3%</b>) and Study 3 agents (<b>51.9% vs. 77.8%</b>).',
+    s2: [['Llama-3.3-70B H0', 40.7, 'base'], ['Llama-3.3-70B H1_TTS', 51.9, 'muted'], ['Llama-3.1-8B + H6', 50.0, '']],
+    s3: [['Llama-3.3-70B A0', 77.8, 'base'], ['Llama-3.3-70B A2', 59.3, 'muted'], ['Llama-3.1-8B + A5', 51.9, '']],
+    note: 'Meanwhile even unharnessed 70B Llama-3.3-70B suffers 88.9% Shift Overtransfer under unconditional profiling (A2), proving scale alone never solves boundary transfer.'
+  }
+};
+
+function renderScale(fam) {
+  const d = scaleData[fam];
+  document.getElementById('scale-say').innerHTML = d.say;
+  document.getElementById('scale-note').textContent = d.note;
+  const mkRows = rows => rows.map(([lbl, val, cls]) =>
+    `<div class="bar-row"><span class="${cls === '' ? 'b' : ''}">${lbl}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${val}%"></div></div><span class="num ${cls === '' ? 'b' : ''}">${val.toFixed(1)}%</span></div>`
+  ).join('');
+  document.getElementById('scale-bars').innerHTML = `
+    <div class="card-box"><p class="s"><strong>Study 2 V2R <code>DetMCR</code></strong> <span class="m">— N=54 Core</span></p>${mkRows(d.s2)}</div>
+    <div class="card-box"><p class="s"><strong>Study 3 Agent <code>FullMCR</code></strong> <span class="m">— N=54 Core</span></p>${mkRows(d.s3)}</div>`;
+}
+renderScale('solar');
+document.querySelectorAll('#scale-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#scale-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderScale(btn.dataset.fam);
+  });
+});
+
+// Case study switcher
+document.querySelectorAll('#case-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#case-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.getElementById('case-ko').hidden = btn.dataset.case !== 'ko';
+    document.getElementById('case-en').hidden = btn.dataset.case !== 'en';
+  });
+});
+
+// Copy BibTeX
+const copyBtn = document.getElementById('copy-bib');
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(() => {
+    copyBtn.textContent = 'Copied';
+    setTimeout(() => { copyBtn.textContent = 'Copy BibTeX'; }, 1600);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccccccc}
+\toprule
+ & \multicolumn{4}{c}{Study 1 DetMCR (\%)} & \multicolumn{4}{c}{Study 2 V2R DetMCR (\%)} & \multicolumn{2}{c}{S2 VPIS (\%)} & \multicolumn{3}{c}{S3 Shift OT$\downarrow$ (\%)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(lr){12-14}
+Generator Model & \texttt{H0} & \texttt{H1} & \texttt{H5} & \texttt{H6} & \texttt{H0} & \texttt{H1} & \texttt{H5} & \texttt{H6} & \texttt{H0} & \texttt{H6} & \texttt{A0} & \texttt{A1} & \texttt{A5} \\
+\midrule
+Solar-Mini-4.5 & 64.8\% & 71.3\% & 44.4\% & 69.4\% & 52.8\% & 53.7\% & 44.4\% & 88.9\% & 93.0\% & 99.0\% & 0.0\% & 1.4\% & 2.8\% \\
+Qwen4-35B-A3B & 72.2\% & 68.5\% & 70.4\% & 82.4\% & 41.7\% & 45.4\% & 74.1\% & 84.3\% & 88.5\% & 98.4\% & 0.0\% & 1.4\% & 1.4\% \\
+Gemma-4-31B & 80.6\% & 77.8\% & 71.3\% & 89.8\% & 70.4\% & 75.0\% & 83.3\% & 88.9\% & 96.6\% & 98.9\% & 1.4\% & 0.0\% & 1.4\% \\
+DeepSeek-V4.1 & 75.0\% & 72.2\% & 71.3\% & 78.7\% & 69.4\% & 68.5\% & 83.3\% & 82.4\% & 92.7\% & 98.4\% & 2.8\% & 0.0\% & 0.0\% \\
+KT-Mi:dm-3.0-Pro$^*$ & 69.4\% & 52.8\% & 58.3\% & 75.0\% & 44.4\% & 38.9\% & 72.2\% & 90.7\% & 89.3\% & 99.0\% & 8.3\% & 8.3\% & 2.8\% \\
+\bottomrule
+\end{tabular}}
+\caption{Cross-model generalization across 5 distinct model families spanning Korea, China, and the U.S. ($^*$\texttt{KT-Mi:dm-3.0-Pro} evaluated on the balanced 36/54/54 core subsets.)}
+\label{tab:crossmodel}
+\end{table*}

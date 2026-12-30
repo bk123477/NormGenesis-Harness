@@ -1,0 +1,27 @@
+[project]
+name = "normgenesis-harness"
+version = "0.1.0"
+description = "Harness engineering for multilingual social-norm dialogue synthesis, V2R repair, and online norm-adaptive agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["normgenesis_harness*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

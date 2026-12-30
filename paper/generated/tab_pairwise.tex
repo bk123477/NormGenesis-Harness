@@ -1,0 +1,60 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+Study & Model & Contrast & Judge & Flip\% & Cons.\ Win & All-Order Win [95\% CI] \\
+\midrule
+S2 & DeepSeek-V4.1 & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & nemotron & 48.1\% & 0.750 & 0.630 [0.54, 0.72] \\
+S2 & DeepSeek-V4.1 & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & haiku & 46.3\% & 0.276 & 0.384 [0.30, 0.48] \\
+S2 & DeepSeek-V4.1 & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & nemotron & 48.1\% & 0.571 & 0.537 [0.44, 0.63] \\
+S2 & Gemma-4-31B & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & nemotron & 38.9\% & 0.788 & 0.676 [0.58, 0.77] \\
+S2 & Gemma-4-31B & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & haiku & 44.4\% & 0.633 & 0.583 [0.48, 0.68] \\
+S2 & Gemma-4-31B & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & nemotron & 38.9\% & 0.727 & 0.639 [0.54, 0.73] \\
+S2 & KT-Mi:dm-3.0-Pro & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & haiku & 27.8\% & 0.500 & 0.509 [0.39, 0.62] \\
+S2 & KT-Mi:dm-3.0-Pro & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & nemotron & 61.1\% & 0.619 & 0.546 [0.46, 0.63] \\
+S2 & KT-Mi:dm-3.0-Pro & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & gemini-direct & 0.0\% & 0.667 & 0.667 [0.00, 1.00] \\
+S2 & KT-Mi:dm-3.0-Pro & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & haiku & 35.2\% & 0.600 & 0.569 [0.46, 0.68] \\
+S2 & KT-Mi:dm-3.0-Pro & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & nemotron & 48.1\% & 0.429 & 0.463 [0.37, 0.56] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & gemini-direct & 33.3\% & 0.500 & 0.500 [0.00, 1.00] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & haiku & 37.0\% & 0.559 & 0.537 [0.43, 0.64] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & nemotron & 38.9\% & 0.667 & 0.602 [0.50, 0.70] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & gemini-direct & 0.0\% & 0.000 & 0.000 [0.00, 0.00] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & haiku & 31.5\% & 0.649 & 0.597 [0.49, 0.70] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & nemotron & 44.4\% & 0.567 & 0.537 [0.44, 0.64] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H4\_DetVerify} & nemotron & 31.5\% & 0.811 & 0.713 [0.62, 0.81] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & gemini-direct & 0.0\% & 0.400 & 0.400 [0.00, 0.80] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & haiku & 35.2\% & 0.743 & 0.667 [0.56, 0.76] \\
+S2 & Qwen4-35B-A3B & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & nemotron & 35.2\% & 0.943 & 0.787 [0.71, 0.86] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & gemini-direct & 16.7\% & 0.200 & 0.250 [0.00, 0.58] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & haiku & 48.1\% & 0.607 & 0.556 [0.46, 0.65] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H0\_Raw} & nemotron & 42.6\% & 0.806 & 0.676 [0.58, 0.77] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & gemini-direct & 12.5\% & 0.143 & 0.188 [0.00, 0.44] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & haiku & 40.7\% & 0.469 & 0.481 [0.38, 0.58] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} & nemotron & 44.4\% & 0.700 & 0.611 [0.52, 0.70] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H4\_DetVerify} & nemotron & 31.5\% & 0.892 & 0.768 [0.69, 0.85] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & gemini-direct & 25.0\% & 0.667 & 0.625 [0.25, 1.00] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & haiku & 44.4\% & 0.667 & 0.597 [0.50, 0.69] \\
+S2 & Solar-Mini-4.5 & \texttt{H6\_GatedHyb} vs.\ \texttt{H5\_Full} & nemotron & 46.3\% & 0.828 & 0.676 [0.58, 0.76] \\
+S3 & KT-Mi:dm-3.0-Pro & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & haiku & 33.3\% & 0.389 & 0.421 [0.35, 0.50] \\
+S3 & KT-Mi:dm-3.0-Pro & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & nemotron & 29.6\% & 0.421 & 0.444 [0.37, 0.52] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A0\_Raw} & nemotron & 51.8\% & 0.769 & 0.630 [0.54, 0.71] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & gemini-direct & 0.0\% & 0.667 & 0.667 [0.33, 1.00] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & haiku & 35.2\% & 0.529 & 0.518 [0.42, 0.62] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & nemotron & 48.1\% & 0.500 & 0.500 [0.41, 0.59] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & gemini-direct & 14.3\% & 0.750 & 0.679 [0.45, 0.89] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & haiku & 35.2\% & 0.814 & 0.722 [0.63, 0.81] \\
+S3 & Qwen4-35B-A3B & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & nemotron & 37.0\% & 0.735 & 0.648 [0.55, 0.74] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A0\_Raw} & nemotron & 42.6\% & 0.532 & 0.518 [0.42, 0.61] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & gemini-direct & 25.0\% & 0.444 & 0.458 [0.21, 0.71] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & haiku & 38.9\% & 0.515 & 0.505 [0.41, 0.60] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A1\_TTS} & nemotron & 38.9\% & 0.439 & 0.463 [0.36, 0.56] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & gemini-direct & 25.0\% & 1.000 & 0.875 [0.62, 1.00] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & haiku & 24.1\% & 0.875 & 0.750 [0.66, 0.83] \\
+S3 & Solar-Mini-4.5 & \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} & nemotron & 38.9\% & 0.803 & 0.685 [0.59, 0.78] \\
+\bottomrule
+\end{tabular}}
+\caption{Order-swapped pairwise head-to-head audits across OpenRouter judges (\texttt{nemotron}, \texttt{haiku}; $n=54$--$108$ pairs per row) and Direct Google Gemini (\texttt{gemini-direct}, \$0 API cost; stratified $n=3$--$8$ pairs per cell, so intervals are wide).}
+\label{tab:pairwise}
+\end{table*}

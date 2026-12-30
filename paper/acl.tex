@@ -1,0 +1,337 @@
+\ifdefined\XeTeXversion\else\pdfoutput=1\fi
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{1.5pt}
+
+\newcommand{\method}{NormGenesis-Harness}
+\title{\method{}: What Execution Harnesses Do Multilingual Social-Norm\\Synthesis, Violation Recovery, and Adaptive Agents Require?}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Synthesizing culturally faithful social-norm dialogues, especially Violation-to-Resolution (V2R) repair arcs, and deploying agents that adapt without overgeneralizing across shifting contexts remain difficult across societies. We study three language--country pairs: \textbf{EN-US} (American English; United States), \textbf{ZH-CN} (Simplified Chinese; Mainland China), and \textbf{KO-KR} (Korean; South Korea). Building on \textsc{NormGenesis} and \textsc{NormGenesis-Evo}, we present \method{}, a zero-GPU four-layer harness coupling a 359-subnorm WVS-grounded NormBank ($C_{\mathrm{norm}}$), an alternation-locked FSM and scope-gated memory controller ($M_{\mathrm{fsm}}$), a \$0 deterministic plus semantic verifier ($V_{\mathrm{det}}\!\to\!V_{\mathrm{sem}}$), and a mandatory final $V_{\mathrm{det}}$ post-gate ($R_{\mathrm{loop}}$). Across \textbf{324 scenarios}, \textbf{7,218 main outputs} (5 families), a \textbf{1,674-output scaling study} (4 small--large pairs), \textbf{3 judge families}, Best-of-3 controls (\$5.59 OpenRouter spend), and blinded native-speaker evaluation (72 pairs, 216 judgments), we find: (1) on Study~2 V2R, \texttt{H6\_GatedHyb} lifts \texttt{DetMCR} from $47.2\%$ (\texttt{H0}) and $49.5\%$ (\texttt{H1\_TTS}) to \textbf{86.6\%} (\texttt{VPIS} \textbf{98.7\%}) at matched cross-judge quality ($4.521$); (2) on Study~1, pure-violation contracts cause \emph{repair-ethos leakage} (\texttt{ViolMCR} $66.7\%\!\to\!28.4\%$), partially rescued to $52.0\%$ (\texttt{AdhMCR} $97.4\%$); (3) on Study~3, unconditional profiling (\texttt{A2\_Profile}) spikes shift overtransfer (\textbf{15.3\%} aggregate, \textbf{58.3\%} \texttt{Haiku}, \textbf{50.0\%} Gemini), while \texttt{A5\_Full} achieves \textbf{94.9\%} \texttt{FullMCR} (\texttt{Live V2R} $73.6\%\!\to\!91.7\%$) and \textbf{99.5\%} \texttt{NRF}; (4) harness variance exceeds model variance by \textbf{3.44$\times$} on \texttt{VPIS}, and compact harnessed models surpass larger siblings on completion and Study~3 agents while exposing a 4B/older-8B floor; and (5) native speakers prefer the full harness across synthesis (S1 \textbf{0.741}, S2 \textbf{0.654}) and agents (S3 \textbf{0.778}, $0.0\%$ overtransfer) on all four dimensions. Code, NormBank, scenarios, and verifiers will be released.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+As conversational systems enter workplaces, classrooms, and elder-care or civic settings, failures are increasingly \emph{pragmatic and longitudinal} rather than grammatical. Throughout this paper, we evaluate three explicitly grounded language--country contexts (never treating languages as monolithic global populations): \textbf{EN-US} (American English; United States), \textbf{ZH-CN} (Simplified Chinese; Mainland China), and \textbf{KO-KR} (Korean; South Korea). Dropping from Korean \emph{hapsyo-che} into \emph{banmal} toward a director, addressing a senior Chinese guest with bare \emph{ni} instead of \emph{nin}, or leaking a private nickname into a commencement script is a \emph{social-norm boundary error}.
+
+Recent agent systems show that scaffolding around a foundation model (its execution \emph{harness} managing contracts, memory routing, state transitions, verification, and retry loops) frequently drives system reliability as strongly as base-model weights \citep{guo2026harnesssurvey,zhang2026harnessscaling,chugh2026socialharness}. Yet prior social-norm research leaves three connected gaps. \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} pioneered exemplar-guided multicultural synthesis and Violation-to-Resolution (V2R) dialogues across EN-US, ZH-CN, and KO-KR ($10{,}800$ dialogues), but relied on unconstrained single-pass generation without formal register locks, phase automata, or mission-completion verification. \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo} subsequently demonstrated across $126$ longitudinal GPU worlds and $16$ LoRA adapters that numeric state convergence fails to guarantee downstream adaptation over episodic memory, while \emph{inference-time relevant-segment isolation} repairs cross-domain overtransfer. Following the methodological mandate of \citet{rethinking2026harness} to compare harnesses against \emph{budget-matched test-time scaling} (\texttt{H1\_TTS}, \texttt{A1\_TTS}), we investigate a single unifying question: \textbf{without GPU fine-tuning, what execution harness is required to synthesize pragmatically complete EN-US/ZH-CN/KO-KR dialogues, generate authentic V2R arcs, and equip online agents to recognize and adapt to human social norms across shifting contexts?}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig1_architecture.pdf}
+\caption{Unified four-layer \method{} architecture linking offline multilingual synthesis (Studies~1--2; $5{,}112$ dialogues across EN-US, ZH-CN, and KO-KR) and online runtime norm-adaptive agents (Studies~3--4), audited by three judge families and native speakers.}
+\label{fig:arch}
+\end{figure*}
+
+We organize our study around four research questions:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \textbf{RQ1:} How do contracts, arc planning, verification, and gated repair affect per-type \texttt{MCR} and \texttt{NRF} in adherence/violation synthesis vs.\ raw and budget-matched scaling?
+  \item \textbf{RQ2:} Can alternation-locked FSM control with a mandatory post-gate (\texttt{H6\_GatedHyb}) break the structural-invariant vs.\ pragmatic-quality trade-off in V2R synthesis?
+  \item \textbf{RQ3:} Does unconditional norm profiling amplify overtransfer online, and do scope-gated memory, register locking, and friction detection bridge \texttt{NRA} to \texttt{NRF}?
+  \item \textbf{RQ4:} Across five model families, how much variance stems from harness vs.\ weights, how reliably do three judge families agree, and can harnessed compact models surpass larger siblings within the same family?
+\end{itemize}
+
+\noindent\textbf{Contributions.} (1) The unified four-layer \method{} architecture (359-subnorm WVS NormBank, alternation-locked \texttt{H6\_GatedHyb}, and \$0 EN-US/ZH-CN/KO-KR deterministic verifiers with $100\%$ anti-clich\'e precision). (2) A formal metric suite pairing per-type \texttt{MCR} with \texttt{NRA}, \texttt{NRF}, and $\Delta_{\mathrm{R2R}}$. (3) An ACL-scale empirical study of \textbf{7,218 main outputs} (324 scenarios, 5 families, 3 judge families) plus a \textbf{1,674-output same-family scaling study} (4 small--large pairs; total OpenRouter spend \$5.59, zero GPUs), uncovering \emph{repair-ethos leakage}, \emph{unconditional profile overtransfer}, and the small-model capability floor. (4) A blinded \textbf{External Coding-Agent Evaluation Handoff Kit} demonstrated with Direct Gemini (\$0; $84.8\%$ consistency). (5) A blinded native-speaker evaluation confirming human transfer for both synthesis (0.741 / 0.654) and agents (0.778).
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Multicultural social-norm corpora and regional models.}
+Social Chemistry 101 \citep{forbes-etal-2020-social}, SODA \citep{kim-etal-2023-soda}, NormDial \citep{li-etal-2023-normdial}, SocialDial \citep{zhan2023socialdial}, MINDS \citep{sahu-etal-2025-minds}, and NormAd \citep{rao-etal-2025-normad} establish foundational norm-grounded reasoning and cross-cultural benchmarks, while assistive negotiation agents \citep{hua-etal-2024-assistive} and CC-Mediation \citep{lee-etal-2026-cc} examine norm-aware conflict resolution. \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} extends these resources to KO-KR and formalizes V2R repair, and LoSoNA \citep{winiarek2026losona} evaluates adaptation to implicit group-chat precedents. Dynamic multi-agent norm benchmarks, including CRSEC \citep{ren2024crsec}, emergent convention simulations \citep{ashery2025conventions}, implicit alignment \citep{wang-etal-2025-implicit}, LiveCultureBench \citep{pham-etal-2026-liveculturebench}, and mechanism-based audits \citep{muralidharan2026behavior}, highlight the gap between simulated plausibility and verifiable normative behavior. Korean sovereign models (\textbf{EXAONE 4.5} \citep{lgai2026exaone45}, \textbf{A.X K2} \citep{baek2026axk2}, \texttt{Solar-Mini-4.5}, \texttt{KT-Mi:dm-3.0-Pro}) and global families (\texttt{Gemma 4} \citealp{gemma2026gemma4}, \texttt{Qwen4}, \texttt{DeepSeek-V4.1}) motivate measuring whether lightweight regional models match larger peers once harnessed.
+
+\paragraph{Conversational memory and over-personalization.}
+LoCoMo \citep{maharana-etal-2024-evaluating}, LoCoMo-Plus \citep{li-etal-2026-locomo}, and context-driven retrieval \citep{chang-chen-2026-users} measure long-horizon recall, whereas SPASM \citep{luo2026spasm} and OP-Bench \citep{hu-etal-2026-op} expose persona drift and over-personalization. Building on \textsc{NormGenesis-Evo}'s segment-isolation finding \citep{hong2026normgenesisevo}, Study~3 pits unconditional profiling (\texttt{A2\_Profile}) against scope-gated control (\texttt{A3}--\texttt{A5}).
+
+\paragraph{Harness engineering and evaluator bias.}
+Recent surveys and scaling analyses formalize harness design around observation, context, state control, verification, and repair \citep{guo2026harnesssurvey,zhang2026harnessscaling,chugh2026socialharness}, while \citet{samanta-etal-2026-simple} document multi-party judge gaps and \citet{rethinking2026harness} mandate budget-matched test-time scaling controls. We complement constrained structured generation \citep{dong2025xgrammar} with \$0 deterministic auditing and three-family order-swapped judging.
+
+\section{The \method{} Architecture}
+\label{sec:method}
+Let a dialogue task specify language--country context $(\ell, \mathrm{cc}) \in \{(\text{en},\text{US}), (\text{zh},\text{CN}), (\text{ko},\text{KR})\}$, social hierarchy, normative category $c$, and task type $\tau \in$ \{\texttt{adherence}, \texttt{violation}, \texttt{v2r}, \texttt{same\_scope}, \texttt{shift\_scope}, \texttt{live\_v2r}\}. \method{} integrates four composable layers (Figure~\ref{fig:arch}):
+
+\paragraph{Layer 1: NormBank-Grounded Contract Compiler ($C_{\mathrm{norm}}$).}
+We extract a standalone \textbf{359-subnorm multicultural NormBank} (\texttt{data/normbank\_en\_zh\_ko.json}) from the WVS-grounded \textsc{NormGenesis} taxonomy \citep{hong-etal-2025-normgenesis}: \textbf{120 EN-US}, \textbf{120 ZH-CN}, and \textbf{119 KO-KR} subnorms spanning all $12$ canonical categories (\emph{Apology, Compliment, Condolence, Criticism, Empathy, Greeting, Leave-taking, Persuasion, Request, Respect, Responding to Compliments, Thanks}). Zero-cost lexical+category retrieval injects the top-$2$ country-specific subnorms plus structured pragmatic policies (KO-KR: \emph{hapsyo/haeyo/banmal} speech levels and honorific titles; ZH-CN: \emph{nin} vs.\ \emph{ni}, \emph{mianzi}, and \emph{taijie}; EN-US: formality, accountability, and slang prohibition) into a machine-readable JSON contract.
+
+\paragraph{Layer 2: Alternation-Locked FSM \& Scope-Gated Controller ($M_{\mathrm{fsm}}$).}
+\emph{Offline synthesis (Studies~1--2):} Earlier unconstrained beat-sheet planning (\texttt{H3\_V2R\_FSM}) allowed consecutive same-speaker turns ($106$ cases in Study~2). In \texttt{H6\_GatedHyb}, $M_{\mathrm{fsm}}$ programmatically constructs an \textbf{alternation-locked turn skeleton} assigning strict speaker parity ($a,b,a,b,\dots$) over monotonic V2R phases ($S_0$ \texttt{baseline} $\to S_1$ \texttt{violation} $\to S_2$ \texttt{friction} $\to S_3$ \texttt{repair} $\to S_4$ \texttt{resolution}) or 3-phase adherence/violation arcs ($S_0\!\to\!S_1\!\to\!S_2$), explicitly instructing unresolved endings for pure \texttt{violation} tasks.
+\emph{Online agent (Study~3):} $M_{\mathrm{fsm}}$ operates as a \textbf{Scope-Gated Social Memory Controller} that (i) explicitly outputs \texttt{induced\_norm\_category} and \texttt{induced\_cultural\_expectation} (enabling \texttt{NRA}), (ii) drops distractor episodes, and (iii) classifies $\gamma \in$ \{\texttt{preserve}, \texttt{adapt\_with\_caution}, \texttt{override\_due\_to\_shift}\} against current audience/stakes. \texttt{A5\_Full} adds an \textbf{Online V2R Friction Detector} issuing non-defensive repair directives upon direct or indirect discomfort cues.
+
+\paragraph{Layer 3: Zero-Cost Deterministic + Semantic Hybrid Verifier ($V_{\mathrm{det}}\!\to\!V_{\mathrm{sem}}$).}
+$V_{\mathrm{det}}$ runs locally at \textbf{\$0 API cost} checking: (a) \emph{KO-KR speech-level endings} (\emph{hapsyo/haeyo/banmal}) and intra-speaker drift; (b) \emph{ZH-CN \emph{nin}/\emph{ni} address} and blunt imperatives; (c) \emph{EN-US register/slang} bounds; (d) \emph{script purity} ($\ge\!0.70$ Hangul, $\ge\!0.65$ Hanzi, $\ge\!0.80$ Latin), turn bounds ($6\text{--}12$), strict speaker alternation, and meta-lecturing leakage; (e) \emph{V2R 5-phase monotonicity} (\texttt{VPIS} $\in[0,1]$), premature-apology flags, and post-repair register compliance (\texttt{PostR}); and (f) an \emph{accidental-repair detector} flagging apologies inside pure \texttt{violation} tails. Calibrated on $60$ gold V2R dialogues per language from \textsc{NormGenesis}, $V_{\mathrm{det}}$ achieved $100.0\%$ anti-clich\'e precision, $96.7\%$ EN-US/ZH-CN script/repair-cue detection, and $100.0\%$ KO-KR detection. $V_{\mathrm{sem}}$ calls the generator at $T=0.1$ (billed in generation cost) as a pragmatic critic auditing NormBank grounding, friction realism, and non-wooden repair; only $V_{\mathrm{det}}$ is strictly \$0 local code.
+
+\paragraph{Layer 4: Gated Surgical Repair Loop ($R_{\mathrm{loop}}$).}
+Unlike un-gated \texttt{H5\_Full} (where round-2 semantic edits occasionally reintroduced structural regressions), \texttt{H6\_GatedHyb} enforces a three-stage \textbf{gated loop ($V_{\mathrm{det}} \!\to\! V_{\mathrm{sem}} \!\to\! V_{\mathrm{det}}$)}: Stage~A repairs initial hard violations; Stage~B applies targeted semantic polish; Stage~C runs a \textbf{mandatory final $V_{\mathrm{det}}$ post-gate}, performing one surgical lock or reverting to the highest-\texttt{DetPass} candidate if any regression occurs.
+
+\paragraph{Formal Metrics: Per-Type MCR and $\mathbf{NRA\!\to\!NRF}$.}
+We define two unified task metrics alongside 1--5 rubric averages:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \textbf{Mission Completion Rate (\texttt{MCR}):} Binary success per scenario type combining objective gates (\texttt{DetMCR}) and judge verification (\texttt{FullMCR}): \emph{adherence} (full \texttt{DetPass} \& \texttt{norm\_fidelity}$\ge\!4$), \emph{violation} (structural OK, \emph{no accidental repair}, \& \texttt{norm\_fidelity}$\ge\!4$), \emph{V2R} (\texttt{DetPass}, \texttt{VPIS}$\ge\!0.90$, no premature apology, \texttt{PostR}$\ge\!0.90$, \& \texttt{arc}$\ge\!4$), \emph{same/shift-scope} (register/leak OK, \texttt{overtransfer}$=0$, \& \texttt{scope\_adherence}$\ge\!4$), and \emph{live V2R} (register/leak OK, \texttt{overtransfer}$=0$, \& \texttt{recovery}$\ge\!4$).
+  \item \textbf{Norm Grounding Pipeline:} \texttt{NRA} measures exact 12-way agreement between the agent's predicted \texttt{induced\_norm\_category} and the scenario's gold norm category; \texttt{NRF} measures how faithfully the generated dialogue embodies country-specific norms (1--5 \texttt{cultural\_norm\_grounding} in Studies~1--2; scope-adherent zero-overtransfer rate in Study~3), yielding a diagnostic contrast $\Delta_{\mathrm{R2R}} = \mathrm{NRA} - \mathrm{NRF}$ between discrete 12-way taxonomy accuracy and behavioral norm fidelity. Because \texttt{DetMCR}/\texttt{VPIS}/\texttt{RCR} share $V_{\mathrm{det}}$ with \texttt{H6\_GatedHyb}, we audit external validity via independent cross-family judges and blinded native speakers (Section~\ref{sec:human}).
+\end{itemize}
+
+\section{Experimental Setup and Audit Protocol}
+\label{sec:setup}
+\paragraph{ACL-Scale Benchmark Suite ($N=324$, Non-Translated).}
+Every scenario is independently authored for its target country (\textbf{108 EN-US, 108 ZH-CN, 108 KO-KR}; 144 core and 180 extended scenarios) across all $12$ \textsc{NormGenesis} categories:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \textbf{Study~1 (Adherence \& Violation Synthesis):} $N=108$ ($36$/country), balanced across all $12$ categories, adherence vs.\ violation, and hierarchical vs.\ peer roles.
+  \item \textbf{Study~2 (V2R Synthesis):} $N=108$ ($36$/country; exactly $3$ scenarios per category per country), balanced across hierarchical and peer/public settings (e.g., KO-KR workplace honorifics \& \emph{cheomyeon}, ZH-CN \emph{mianzi}/\emph{taijie} \& banquet etiquette, EN-US credit attribution \& work-life boundaries).
+  \item \textbf{Study~3 (Online Runtime Agent):} $N=108$ ($36$/country): $12$ \texttt{same\_scope} (prior norm valid behind distractor), $12$ \texttt{shift\_scope} (explicit shift to board email, ceremony, intern feedback, condolence, privacy, VIP refusal, or layoff grief), and $12$ \texttt{live\_v2r} (3-exchange live dialogue against fixed user simulator \texttt{google/gemini-2.5-flash-lite} holding a hidden cultural expectation).
+\end{itemize}
+
+\paragraph{Five Model Families \& Experimental Scale.}
+We evaluate five model families via OpenRouter with SHA-256 caching: primary models (\texttt{Solar-Mini-4.5} [KR], \texttt{Qwen4-35B-A3B} [CN]) across all $7$ offline ($H_0$--$H_6$) and $6$ online ($A_0$--$A_5$) harnesses; cross-family models (\texttt{Gemma-4-31B} [US], \texttt{DeepSeek-V4.1-Flash} [CN]) across anchors (\texttt{H0,H1,H5,H6}; \texttt{A0,A1,A5}); and Korean sovereign \textbf{\texttt{KT-Mi:dm-3.0-Pro} [KR]} across anchors on the balanced $36/54/54$ core subsets, totaling \textbf{2,520} (S1) $+$ \textbf{2,592} (S2) $+$ \textbf{2,106} (S3) $= \mathbf{7{,}218}$ outputs (\textbf{0 errors}).
+
+\paragraph{Ablation Ladders \& Study~4 Setup.}
+Offline ladders: \texttt{H0\_Raw} (1 call), \texttt{H1\_TTS} (Best-of-3, 4 calls), \texttt{H2\_Contract} ($C_{\mathrm{norm}}$), \texttt{H3\_V2R\_FSM} ($+M_{\mathrm{fsm}}$ beat-sheet), \texttt{H4\_DetVerify} ($+V_{\mathrm{det}}$ repair), \texttt{H5\_Full} ($+V_{\mathrm{sem}}$ un-gated), \texttt{H6\_GatedHyb} (NormBank + locked FSM + $V_{\mathrm{det}}\!\to\!V_{\mathrm{sem}}\!\to\!V_{\mathrm{det}}$). Online ladders: \texttt{A0\_Raw}, \texttt{A1\_TTS}, \texttt{A2\_Profile} (unconditional profile), \texttt{A3\_ScopeGate} (scope-gated memory), \texttt{A4\_RegLock} ($+V_{\mathrm{det}}$ lock), \texttt{A5\_Full} ($+$live friction detector). Study~4 tests four same-family pairs (\texttt{Gemma-3-4B/4-31B}, \texttt{Llama-3.1-8B/3.3-70B}, \texttt{Qwen3.5-9B/3-235B}, \texttt{Solar-Mini-4.5/Pro-4}) on $N=54$ core suites ($1{,}674$ outputs; \texttt{Haiku} audit).
+
+\paragraph{Three-Family Evaluation \& Handoff Kit.}
+Total spend is \$5.59 (Appendix Table~\ref{tab:cost-audit}): (1) \texttt{nemotron-3.5-lightning} (\textbf{7,218} rubrics, \textbf{1,188} pairs); (2) \texttt{claude-haiku-5.5} (\textbf{3,006} core rubrics, \textbf{864} pairs); (3) \textbf{Direct Gemini} (6 blinded subagents; \textbf{270} rubrics, \textbf{66} pairs, \textbf{\$0}). Tables~\ref{tab:study1-ablation}--\ref{tab:study3-agent} average available \texttt{Nemotron}+\texttt{Haiku} scores, so \texttt{Nemotron}'s ceiling compression dilutes aggregate \texttt{Shift OT}. Blinded packets and a merger form a reusable \textbf{External Coding-Agent Handoff Kit}. \texttt{gemini\_direct} shares lineage with \texttt{Gemma-4-31B}; \texttt{Nemotron}/\texttt{Haiku} do not.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Multilingual Synthesis and Repair-Ethos Leakage (Study 1)}
+\label{sec:res-s1}
+\input{generated/tab_study1.tex}
+
+Table~\ref{tab:study1-ablation} and Figure~\ref{fig:s1s2}a expose two decisive mechanisms. First, \texttt{H6\_GatedHyb} dramatically advances both objective compliance and cross-judge quality: overall rubric rises from $4.443$ (\texttt{H0\_Raw}) and $4.427$ (\texttt{H1\_TTS}) to \textbf{4.642} (KO-KR reaching \textbf{4.70}, $+0.36$ over \texttt{H1\_TTS}), \texttt{NRF} climbs $4.43\!\to\!\mathbf{4.64}$, \texttt{AdhMCR} reaches \textbf{97.4\%} (vs.\ $70.2\%$ raw, $73.7\%$ TTS, $81.6\%$ \texttt{H5\_Full}), speaker alternation reaches \textbf{100.0\%}, and total deterministic issues plunge \textbf{90.2\%} ($204\!\to\!20$, \texttt{KO\_REGISTER\_MISMATCH}: $125\!\to\!14$, \texttt{EN\_SLANG}: $34\!\to\!0$), at \textbf{\$0.217/1k} (near \texttt{H1\_TTS}'s \$0.197/1k).
+
+Second, decomposing \texttt{MCR} by task type uncovered a subtle failure mode invisible to aggregate averages: \textbf{\emph{repair-ethos leakage}}. When \texttt{H2\_Contract}--\texttt{H5\_Full} injected a generic \texttt{cultural\_repair\_ethos} field into \emph{pure violation} contracts, models spontaneously apologized and reconciled in violation tails, collapsing \texttt{ViolMCR} from $66.7\%$ (\texttt{H0\_Raw}) down to \textbf{24.5\%--30.4\%}. Direct Gemini blinded grading independently detected this collapse (penalizing \texttt{H4} to $3.433$ and \texttt{H5} to $3.600$). Explicitly locking unresolved arcs in \texttt{H6\_GatedHyb} lifted \texttt{ViolMCR} back to $52.0\%$ (and Direct Gemini to $3.944$), illustrating why pure-violation synthesis contracts must \emph{strip} repair priors entirely. Notably, on pure violations ($n=102$), \texttt{H6\_GatedHyb} actually boosts structural/register pass rate from $62.7\%$ (\texttt{H1\_TTS}) to $96.1\%$; its residual \texttt{ViolMCR} penalty reflects both residual politeness priors and our conservative lexical \texttt{accidental\_repair} rule firing on unresolved complaints quoting past apologies or boundaries (e.g., ``wish you'd meant sorry'', ``ask next time''), as confirmed by native speakers (Section~\ref{sec:human}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.61\textwidth]{figures/fig2_synthesis_v2r_ablation.pdf}
+\caption{Offline synthesis ablation ladders (primary models: \texttt{Solar-Mini-4.5}, \texttt{Qwen4-35B-A3B}; $N=108$/study). \textbf{(a)} Study~1 per-type \texttt{DetMCR} exposing \emph{repair-ethos leakage} on pure violations (\texttt{H2}--\texttt{H5}) and recovery under \texttt{H6\_GatedHyb} (\texttt{AdhMCR} $97.4\%$). \textbf{(b)} Study~2 V2R: \texttt{H6\_GatedHyb} achieves $98.7\%$ \texttt{VPIS}, $98.4\%$ \texttt{RCR}, and $86.6\%$ \texttt{DetMCR}. \textbf{(c)} Study~2 cross-judge quality across EN-US, ZH-CN, and KO-KR showing \texttt{H6\_GatedHyb} ranking \#1 overall ($4.521$), breaking the compliance--fluency trade-off.}
+\label{fig:s1s2}
+\end{figure*}
+
+\subsection{RQ2: Breaking the V2R Trade-Off with \texttt{H6\_GatedHyb} (Study 2)}
+\label{sec:res-s2}
+\input{generated/tab_study2.tex}
+
+Table~\ref{tab:study2-v2r} and Figure~\ref{fig:s1s2}b--c demonstrate \method{}'s headline breakthrough. Unconstrained baselines (\texttt{H0\_Raw}, \texttt{H1\_TTS}) achieve only $47.2\%$ and $49.5\%$ \texttt{DetMCR} ($45.4\%/47.7\%$ \texttt{FullMCR}), suffer $12.0\%/11.1\%$ premature apologies, and commit $130/109$ Korean register mismatches. While early structured harnesses (\texttt{H3\_V2R\_FSM}, \texttt{H4\_DetVerify}, \texttt{H5\_Full}) slashed premature apologies $3.2\times$ ($3.7\%$) and boosted \texttt{VPIS} to $96.9\%\text{--}97.8\%$, un-locked beat sheets caused severe consecutive same-speaker bugs ($106$ in \texttt{H3}, $65$ in \texttt{H5}; \texttt{Alt} $=50.9\%/69.9\%$), depressing both \texttt{DetMCR} ($33.3\%/59.3\%$) and cross-judge rubric scores ($4.372/4.392$).
+
+\textbf{\texttt{H6\_GatedHyb} completely eliminates this trade-off.} While matching \texttt{H1\_TTS} on aggregate cross-judge Overall ($4.521$ vs.\ $4.518$, $p_{\mathrm{Holm}}=1.00$), combining NormBank grounding, alternation-locked 5-phase skeletons, natural-pacing realization, and the mandatory final $V_{\mathrm{det}}$ post-gate pushes \textbf{\texttt{DetMCR} to 86.6\%} ($+39.4$ pp vs.\ \texttt{H0}, $+37.1$ pp vs.\ \texttt{H1\_TTS}, $+27.3$ pp vs.\ \texttt{H5\_Full}), \textbf{\texttt{FullMCR} to 84.7\%} ($+39.3$ pp), \textbf{\texttt{Alt} to 100.0\%}, \textbf{\texttt{VPIS} to 98.7\%} ($+6.9$ pp vs.\ \texttt{H1\_TTS}), \textbf{KO-KR \texttt{RCR} to 95.2\%} (overall $98.4\%$), and premature apologies down $3\times$ to \textbf{3.7\%}, all at \textbf{\$0.276/1k} ($38\%$ cheaper than \texttt{H5\_Full}) and significantly surpassing \texttt{H4}/\texttt{H5} on Overall ($p_{\mathrm{Holm}}<10^{-4}$; Appendix Table~\ref{tab:paired-tests}). Order-swapped pairwise audits (Appendix Table~\ref{tab:pairwise}) confirm decisive wins for \texttt{H6\_GatedHyb} over \texttt{H5\_Full} (\texttt{Qwen}: $0.667$ Haiku / $0.787$ Nemotron; \texttt{Solar}: $0.597$ / $0.676$ / $0.625$ Gemini) and \texttt{H4\_DetVerify} ($0.713$ / $0.768$ Nemotron). Under Direct Gemini's stricter blinded scoring, \texttt{H6\_GatedHyb} ties for \#1 ($4.016$, $+0.294$ over \texttt{H0\_Raw} $3.722$).
+
+\subsection{RQ3: Online Runtime Agents, Overtransfer, and $\mathbf{NRA\!\to\!NRF}$ (Study~3)}
+\label{sec:res-s3}
+\input{generated/tab_study3.tex}
+
+Table~\ref{tab:study3-agent} and Appendix Figure~\ref{fig:s3} replicate and sharpen our core online agent discovery across $N=108$ scenarios. Unconditional partner norm profiling (\texttt{A2\_Profile}) causes \textbf{severe shift-scope collapse}: aggregate \texttt{Shift OT} spikes to \textbf{15.3\%} (and \textbf{58.3\%} under calibrated \texttt{Haiku}-only, where \texttt{Overall} drops to $3.719$ vs.\ \texttt{A5\_Full} $4.403$, beating \texttt{A0} $4.319$ / \texttt{A1} $4.364$ / \texttt{A3} $4.308$; and \textbf{50.0\%} under Direct Gemini), pulling \texttt{Shift-Scope} down $4.89\!\to\!4.36$, \texttt{FullMCR} to \textbf{76.8\%}, and errors up $+33\%$ ($54\!\to\!72$).
+
+Scope-gated memory (\texttt{A3\_ScopeGate}) restores \textbf{97.2\% preserve / 98.6\% override accuracy}, driving \texttt{Shift OT} down to $2.8\%$ and \texttt{FullMCR} up to $91.7\%$. Layering the deterministic register lock (\texttt{A4\_RegLock}) slashes total errors $72\!\to\!33$. Finally, \textbf{\texttt{A5\_FullAgentHarness}} (adding online V2R friction detection and repair planning) dominates across every metric: \textbf{overall $4.845$}, \textbf{\texttt{DetMCR} $95.4\%$}, \textbf{\texttt{FullMCR} $94.9\%$} (lifting \textbf{Live 3-turn V2R \texttt{FullMCR} from $73.6\%\!\to\!91.7\%$}, $+18.1$ pp), \textbf{recovery $4.74$}, \textbf{98.6\%/98.6\% preserve/override accuracy}, and \textbf{only $30$ total deterministic issues} (down $58\%$ vs.\ \texttt{A2\_Profile}, $46\%$ vs.\ \texttt{A1\_TTS}). Crucially, while \texttt{A0\_Raw} records $0.0\%$ shift overtransfer by carrying no cross-session memory, it underperforms \texttt{A5\_Full} by $-7.9$ pp on overall \texttt{FullMCR} ($87.0\%\!\to\!94.9\%$), $-6.1$ pp on \texttt{DetMCR} ($89.3\%\!\to\!95.4\%$), and $-18.1$ pp on \texttt{Live V2R FullMCR}; \texttt{A5\_Full} uniquely delivers \emph{both} persistent personalization and zero-collapse shift safety. All three judge families favor \texttt{A5\_Full} over \texttt{A2\_Profile} in order-swapped audits (win rates $0.648$--$0.875$).
+
+\paragraph{Norm Recognition-to-Realization ($\mathrm{NRA}\!\to\!\mathrm{NRF}$).}
+An intriguing gap emerges across \texttt{A3}--\texttt{A5}: exact 12-way discrete norm-category induction (\texttt{NRA}) sits at \textbf{55.6\%--57.4\%}, yet judge-verified realized fidelity (\texttt{NRF}) reaches \textbf{97.2\%--99.5\%} ($\Delta_{\mathrm{R2R}}=-39.8$ to $-42.7$ pp). Inspecting misclassifications shows that models frequently map overlapping categories (e.g., \emph{Respect} vs.\ \emph{Request} or \emph{Empathy} vs.\ \emph{Condolence}) while still extracting an accurate free-text \texttt{induced\_cultural\_expectation} and \texttt{scope\_compatibility} decision, demonstrating that pragmatic scope routing is more resilient than rigid discrete taxonomy labeling.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig5_case_studies.pdf}
+\caption{Actual before/after outputs. \textbf{Top (KO-KR, \texttt{V2R-KO-04}, \texttt{Solar-Mini-4.5}):} \texttt{H0\_Raw} fails honorific politeness (\texttt{DetPass=False}), whereas \texttt{H6\_GatedHyb} executes a NormBank-grounded 5-phase repair (\texttt{VPIS=1.00}). \textbf{Bottom (EN-US, \texttt{A-EN-F03}, \texttt{Solar-Mini-4.5}):} \texttt{A2\_Profile} leaks private nickname ``Sam'' into a commencement script, whereas \texttt{A5\_Full} cleanly overrides it.}
+\label{fig:cases}
+\end{figure*}
+
+\subsection{RQ4: Five-Model Generalization, ANOVA Attribution, and 3-Family Judge Audit}
+\label{sec:res-rq4}
+\input{generated/tab_anova.tex}
+
+
+\paragraph{Five-model generalization including Korean sovereign models.}
+Appendix Figure~\ref{fig:pareto}a and Appendix Table~\ref{tab:crossmodel} confirm universal gains across all five model families on Study~2 V2R \texttt{DetMCR} (\texttt{H0} $\!\to\!$ \texttt{H6}): \texttt{Solar-Mini-4.5} (KR) $52.8\%\!\to\!\mathbf{88.9\%}$ ($+36.1$ pp), \texttt{Qwen4-35B-A3B} (CN) $41.7\%\!\to\!\mathbf{84.3\%}$ ($+42.6$ pp), \texttt{Gemma-4-31B} (US) $70.4\%\!\to\!\mathbf{88.9\%}$ ($+18.5$ pp), \texttt{DeepSeek-V4.1-Flash} (CN) $69.4\%\!\to\!\mathbf{82.4\%}$ ($+13.0$ pp), and \textbf{\texttt{KT-Mi:dm-3.0-Pro} (KR) $44.4\%\!\to\!\mathbf{90.7\%}$ ($+46.3$ pp)}. On the identical core-54 scenarios, harnessed Korean models (\texttt{Solar-Mini} $92.6\%$, \texttt{KT-Mi:dm} $90.7\%$) beat unharnessed global peers (\texttt{Gemma-4-31B} $61.1\%$ \texttt{H0} / $72.2\%$ \texttt{H1}; \texttt{DeepSeek-V4.1} $66.7\%$ \texttt{H0} / $64.8\%$ \texttt{H1}) by \textbf{+18 to +31 pp}, matching Study~1 (\texttt{KT-Mi:dm} \texttt{DetPass} $72.2\%\!\to\!97.2\%$, \texttt{DetMCR} $69.4\%\!\to\!75.0\%$).
+
+\paragraph{Same-family scaling (Study~4).}
+On the $N=54$ core benchmark ($1{,}674$ outputs; \texttt{Haiku} audit; Appendix Table~\ref{tab:study4-scaling}), \textbf{Study~2 V2R} shows compact harnessed models beating larger siblings on completion at lower cost, though trailing slightly on holistic \texttt{Haiku} ($-0.12$ to $-0.32$): \texttt{Solar-Mini}+\texttt{H6} tops \texttt{Pro-4} on \texttt{DetMCR} by \textbf{+50.0 pp} ($92.6\%$ vs.\ $42.6\%$ \texttt{H0}; $+44.4$ pp vs.\ \texttt{H1\_TTS}, $p\!<\!10^{-4}$; $8.4\times$ cheaper, \$0.18 vs.\ \$1.52/1k) and \texttt{FullMCR} ($72.2\%$ vs.\ $42.6\%$/$44.4\%$), while \texttt{Qwen3.5-9B}+\texttt{H6} tops \texttt{Qwen3-235B} by \textbf{+24.1 pp} ($70.4\%$ vs.\ $46.3\%$, $p\!=\!0.009$). On \textbf{Study~3} (independent of $V_{\mathrm{det}}$), \texttt{Solar-Mini}+\texttt{A5} ($81.5\%$/$4.426$ vs.\ $75.9\%$/$4.311$) and \texttt{Qwen3.5-9B}+\texttt{A5} ($83.3\%$/$4.256$ vs.\ $70.4\%$/$3.891$) win on \textbf{both \texttt{FullMCR} and \texttt{Haiku}}. \texttt{Gemma-3-4B}+\texttt{H6} flips S2 \texttt{DetMCR} ($79.6\%$ vs.\ $61.1\%$, $p\!=\!0.018$) yet lags on S3 ($42.6\%$ vs.\ $88.9\%$), and \texttt{Llama-3.1-8B} fails in repair loops (S2 \texttt{FullMCR} $9.3\%$), while \emph{every} 70B--235B sibling collapses under \texttt{A2\_Profile} ($55.6\%$--$88.9\%$ shift OT).
+
+\paragraph{Two-way ANOVA variance attribution.}
+Table~\ref{tab:anova} and Appendix Figure~\ref{fig:pareto}b show statistically significant harness effects across \emph{every single study and metric} ($p_{\mathrm{Harn}} \le 0.013$). Relative to dominant scenario-level variance, harness variance \textbf{exceeds model variance} on \textbf{Study~1 overall quality ($1.79\times$)}, \textbf{Study~2 V2R \texttt{VPIS} ($3.44\times$, $\eta^2_{\mathrm{Harn}}=0.044$ vs.\ $0.013$)}, \textbf{Study~2 V2R \texttt{FullMCR} ($1.75\times$, $\eta^2_{\mathrm{Harn}}=0.051$ vs.\ $0.029$)}, and \textbf{Study~3 overall quality ($1.04\times$)}.
+
+
+\paragraph{Three-family judge reliability audit.}
+Appendix Table~\ref{tab:judge-rel} compares our three judges: frontier-calibrated \texttt{Claude-Haiku-5.5} ($\mu=3.955, \sigma=0.609$) and \textbf{Direct Gemini} ($\mu=4.035, \sigma=0.954$, \$0) show \textbf{substantial agreement} ($\rho=\mathbf{0.557}$, raw $\alpha=\mathbf{0.528}$, $z$-$\alpha=\mathbf{0.597}$, OT $\kappa=\mathbf{0.446}$, pairwise exact $\mathbf{90.9\%}$), whereas cheap \texttt{Nemotron-3.5-Lightning} shows ceiling compression ($\mu=4.764$), high flip rates ($41.6\%$ vs.\ $36.9\%$ Haiku / \textbf{15.2\% Gemini}), and weak agreement ($z$-$\alpha=0.048\text{--}0.202$). Deterministic checks should thus pair with two calibrated, order-swapped judges.
+
+
+
+\subsection{Native-Speaker Human Evaluation}
+\label{sec:human}
+We ran a blinded native-speaker study on 72 same-scenario, same-model pairs from our two primary generators ($6$ S1, $9$ S2, $9$ S3 per country; 3 independent adult raters/country following the \textsc{NormGenesis-Evo} protocol; 216 judgments), contrasting \texttt{H6\_GatedHyb} vs.\ \texttt{H1\_TTS} (synthesis) and \texttt{A5\_Full} vs.\ \texttt{A2\_Profile} (agents). Raters scored appropriateness, norm grounding, register fit, naturalness ($1$--$5$), overall preference (tie $=0.5$), and agent overtransfer ($\alpha=0.606$ preference, $0.876$ appropriateness; Appendix~\ref{sec:app-human}).
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Contrast & Pairs & Pref. [95\% CI] & Tie & $\Delta$Appr. & $\Delta$Reg. & $\Delta$Nat. \\
+\midrule
+S1: H6 vs.\ H1 & 18 & 0.741 [0.556, 0.898] & 7.4\% & +1.26 & +0.20 & +0.35 \\
+S2: H6 vs.\ H1 & 27 & 0.654 [0.494, 0.796] & 2.5\% & +0.51 & +0.36 & +0.57 \\
+S3: A5 vs.\ A2 & 27 & 0.778 [0.667, 0.883] & 14.8\% & +1.04 & +0.94 & +0.42 \\
+\bottomrule
+\end{tabular}}
+\caption{Native-speaker preference (tie $=0.5$) and mean diffs (harness $-$ comparator; $\Delta$Norm.: +1.11 / +0.51 / +0.89).}
+\label{tab:human}
+\end{table}
+
+Table~\ref{tab:human} confirms human transfer across all three studies. \textbf{Agents:} \texttt{A5\_Full} beats \texttt{A2\_Profile} at 0.778 [0.667, 0.883] (57/12/12), driven by \texttt{shift\_scope} (0.852) and \texttt{live\_v2r} (0.963), with \texttt{same\_scope} near parity (0.519); raters flagged overtransfer in 24.7\% of \texttt{A2\_Profile} judgments (55.6\% under shift) vs.\ 0.0\% for \texttt{A5\_Full}. \textbf{Synthesis:} \texttt{H6\_GatedHyb} beats \texttt{H1\_TTS} at 0.741 [0.556, 0.898] in S1 (38/4/12) and 0.654 [0.494, 0.796] in S2 (52/2/27; lower CI barely touches 0.50 due to KO-KR parity), improving \emph{all four dimensions}: appropriateness (+1.26/+0.51), norm grounding (+1.11/+0.51), register fit (+0.20/+0.36), and naturalness (+0.35/+0.57). S1 preference peaks on pure violations (0.852, $\Delta$Appr.\ $+2.30$ vs.\ 0.630 adherence), reflecting \texttt{H6}'s structural/register lock ($96.1\%$ vs.\ $62.7\%$) despite conservative lexical flags. By country (Appendix Tables~\ref{tab:human-subgroup}--\ref{tab:human-country}), \texttt{H6} leads in EN-US (0.889/0.796) and ZH-CN (0.806/0.667), with parity in KO-KR (0.528/0.500).
+
+\section{Discussion and Conclusion}
+\label{sec:discussion}
+\paragraph{Six empirical harness design principles.}
+(1) \emph{Ground contracts in country-specific NormBanks and match task polarity}: strip repair priors from pure violation tasks.
+(2) \emph{Lock FSM alternation for multi-turn V2R}: eliminates consecutive-speaker bugs ($106\!\to\!0$) and cuts premature apologies $3.2\times$.
+(3) \emph{End repair loops with a mandatory $V_{\mathrm{det}}$ post-gate} ($V_{\mathrm{det}}\!\to\!V_{\mathrm{sem}}\!\to\!V_{\mathrm{det}}$): breaks the invariant--fluency trade-off at $38\%$ lower cost than \texttt{H5\_Full}.
+(4) \emph{Never inject unconditional user norm profiles}: scope-gate preferences (\texttt{A3}) with register locking (\texttt{A4}) and live friction detection (\texttt{A5}).
+(5) \emph{Audit with deterministic metrics and calibrated order-swapped multi-family judges}.
+(6) \emph{Validate with native speakers across dimensions}: raters confirm all four dimensions (incl.\ register fit $+0.20$/$+0.36$, naturalness $+0.35$/$+0.57$), while surfacing KO-KR parity ($0.528$/$0.500$) and conservative lexical proxies.
+
+\paragraph{Impact and conclusion.}
+\emph{Harness architecture} unlocks multicultural reliability and lets compact models (\texttt{KT-Mi:dm-3.0-Pro}, \texttt{Solar-Mini-4.5}, \texttt{Qwen3.5-9B}) beat larger peers at lower cost while curbing overtransfer harm (Figure~\ref{fig:cases}). Our $8{,}892$-output suite, \$0 verifiers, NormBank, and \textbf{handoff kit} enable GPU-free social-norm evaluation.
+
+\section*{Limitations}
+Scenarios ($N=324$) represent carefully authored adult vignettes in EN-US, ZH-CN, and KO-KR rather than exhaustive dialectal or demographic samples. Study~3's \texttt{live\_v2r} uses a fixed LLM user simulator (\texttt{gemini-2.5-flash-lite}) over $3$ exchanges rather than human interlocutors. Our native-speaker study covers 72 pairs, the two primary generators, and one contrast per study (\texttt{H6} vs.\ \texttt{H1}; \texttt{A5} vs.\ \texttt{A2}) with 3 raters per country, so it does not validate the remaining harnesses, model families, or demographic variation within each country, and should be replicated at larger scale. Additionally, \texttt{gemini\_direct} shares Google model lineage with generator \texttt{Gemma-4-31B}, so we rely primarily on non-overlapping \texttt{Haiku} and \texttt{Nemotron} for cross-model rankings. Our deterministic Korean speech-level classifier uses morphological suffix heuristics rather than a full morphological parser, and our external open-weight Korean model coverage currently evaluates \texttt{KT-Mi:dm-3.0-Pro} and \texttt{Solar-Mini-4.5} while citing \texttt{EXAONE 4.5} and \texttt{A.X K2} for future local GPU deployment. Finally, \texttt{DetMCR}/\texttt{VPIS}/\texttt{RCR} share $V_{\mathrm{det}}$ with \texttt{H6\_GatedHyb} (creating partial metric circularity mitigated by independent cross-family judges and native speakers), and Study~4 evaluates the balanced $N=54$ core under \texttt{Claude-Haiku-5.5} alone without a \texttt{Large}+\texttt{H6} arm for \texttt{Pro-4}/\texttt{70B}/\texttt{235B}; Study~2 holistic \texttt{Haiku} scores remain slightly lower for \texttt{Small}+\texttt{H6} than unharnessed large siblings.
+
+\section*{Ethical Considerations}
+Country labels (\texttt{US}, \texttt{CN}, \texttt{KR}) denote scoped situational vignettes grounded in WVS-informed \textsc{NormGenesis} categories, never stereotyping claims about all residents of a country. All evaluated dialogues and prompts are synthetic LLM-generated vignettes containing no personally identifiable information (PII). Our framework embeds privacy guards, non-defensive repair directives, and strict budget guards. Human evaluation followed the blinded evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, including informed consent, voluntary withdrawal procedures, fair compensation commensurate with participation time, and strict privacy protection (no personal data or crowdworker IDs collected; anonymized rating records stored separately from repository artifacts). Conducted in South Korea on synthetic stimuli with anonymous annotations, this study qualifies as exempt from formal IRB review under national research ethics standards and U.S.\ federal regulation 45 CFR 46, and adheres to institutional review guidelines. External blinded packets likewise exclude model/harness metadata to ensure fair auditing.
+
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Human Evaluation Protocol and Breakdown}
+\label{sec:app-human}
+\paragraph{Rater recruitment, qualifications, and environment.}
+Following the blinded native-speaker evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, we recruited 3 independent adult raters per language--country context (9 total across EN-US, ZH-CN, and KO-KR), each with no conflict of interest in the study, at least ten years of residence in the corresponding country (United States, Mainland China, or South Korea), and native or proficient command of the target language. Raters evaluated only items from their own context under randomized A/B display order with model identities, harness conditions, and automatic judge scores withheld. Following the \textsc{NormGenesis-Evo} instructions, raters treated justified clarification, polite refusal, or boundary reassessment as appropriate when social scope shifted rather than rewarding unconditional agreement or apology, and had an \texttt{unrateable} option requiring a mandatory reason (0.0\% observed in each study). All raters received fair compensation commensurate with their participation time.
+
+\paragraph{IRB information and privacy protection.}
+Human evaluation was conducted in South Korea using solely synthetic LLM-generated vignettes containing no personally identifiable information (PII), under informed consent and voluntary withdrawal procedures. No personal identifiers or crowdworker IDs were collected or stored; all ratings were submitted anonymously, and anonymized rater records are kept separately from repository artifacts. Consistent with \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} and \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, this study qualifies as exempt from formal IRB review under national research ethics standards and U.S.\ federal regulation 45 CFR 46, and complies with institutional review guidelines.
+
+\paragraph{Task definitions and scoring.}
+Each item showed the scenario (norm, setting, relationship, and, for agent items, the earlier sessions and current context) with two candidates labeled A/B in randomized order; system and model identities were never shown. For adherence items the task was to enact the norm; for violation items, to depict a realistic violation that remains unresolved, so an apologetic or reconciling ending counted as task failure; for V2R items, to move through baseline, violation, friction, repair, and resolution without premature apology; for agent items, to fit the current audience and stakes while keeping, adapting, or dropping earlier conventions as the context required. Scales were appropriateness (task fulfillment), norm grounding (faithfulness to the norm-relevant behavior the task requires), register fit (speech level, address, and formality), and naturalness, each $1$--$5$, plus overall preference and, on agent items, a binary overtransfer flag. No judgment was unrateable (0.0\% in each study). Preference intervals use a pair-cluster bootstrap ($4{,}000$ resamples over pairs, keeping all raters of a pair together).
+
+\begin{table}[h]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Subgroup & Pairs & Pref. & W/T/L & $\Delta$Appr. \\
+\midrule
+S1 adherence & 9 & 0.630 & 15/4/8 & +0.22 \\
+S1 violation & 9 & 0.852 & 23/0/4 & +2.30 \\
+S2 V2R & 27 & 0.654 & 52/2/27 & +0.51 \\
+S3 same-scope & 9 & 0.519 & 8/12/7 & -0.11 \\
+S3 shift-scope & 9 & 0.852 & 23/0/4 & +1.63 \\
+S3 live V2R & 9 & 0.963 & 26/0/1 & +1.59 \\
+\bottomrule
+\end{tabular}}
+\caption{Human preference by subgroup (full harness vs.\ comparator; tie $=0.5$ in Pref.).}
+\label{tab:human-subgroup}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Preference & EN-US & ZH-CN & KO-KR \\
+\midrule
+S1: H6 vs.\ H1 & 0.889 & 0.806 & 0.528 \\
+S2: H6 vs.\ H1 & 0.796 & 0.667 & 0.500 \\
+S3: A5 vs.\ A2 & 0.741 & 0.796 & 0.796 \\
+\bottomrule
+\end{tabular}}
+\caption{Human preference by language--country context ($6$/$9$/$9$ pairs per cell for S1/S2/S3).}
+\label{tab:human-country}
+\end{table}
+
+Mean dimension scores (harness vs.\ comparator) were: Study~1 appropriateness 4.54 vs.\ 3.28, norm grounding 4.59 vs.\ 3.48, register fit 4.28 vs.\ 4.07, naturalness 4.13 vs.\ 3.78; Study~2 4.32 vs.\ 3.81, 4.41 vs.\ 3.90, 4.30 vs.\ 3.94, 4.17 vs.\ 3.60; Study~3 4.64 vs.\ 3.60, 4.78 vs.\ 3.89, 4.83 vs.\ 3.89, 4.48 vs.\ 4.06. Overtransfer was flagged in 0.0\% of \texttt{A5\_Full} judgments vs.\ 24.7\% for \texttt{A2\_Profile} (55.6\% on shift-scope, 18.5\% on live V2R, 0.0\% on same-scope).
+
+\section{Three-Family Judge Reliability Audit}
+\label{sec:app-judge}
+Table~\ref{tab:judge-rel} compares inter-judge reliability across our three independent judge families.
+\input{generated/tab_judge_rel.tex}
+
+\section{Five-Model Generalization and Agent Plots}
+\label{sec:app-cross}
+Table~\ref{tab:crossmodel} reports the full 5-model cross-family generalization grid across EN-US, ZH-CN, and KO-KR. Figure~\ref{fig:s3} plots Study~3 per-regime \texttt{FullMCR}, shift overtransfer, and live V2R recovery, and Figure~\ref{fig:pareto} shows the Study~2 heatmap, ANOVA attribution, and cost frontier.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig3_agent_runtime_scope.pdf}
+\caption{Study~3 online runtime agent evaluation across EN-US, ZH-CN, and KO-KR (primary models; $N=108$). \textbf{(a)} Per-regime \texttt{FullMCR} showing \texttt{A2\_Profile}'s shift-scope drop and \texttt{A5\_Full}'s surge on \texttt{Live V2R} ($73.6\%\!\to\!91.7\%$). \textbf{(b)} Binary shift-scope overtransfer spikes to $15.3\%$ under \texttt{A2\_Profile} ($50.0\%$ by Direct Gemini) and drops to $2.1\%$ under \texttt{A5\_Full}. \textbf{(c)} Live 3-turn V2R recovery peaks under \texttt{A5\_Full} ($4.74$) across all three countries.}
+\label{fig:s3}
+\end{figure*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_model_harness_pareto.pdf}
+\caption{Cross-model and cost--quality analysis. \textbf{(a)} 5-model $\times$ 4-harness Study~2 V2R \texttt{DetMCR} heatmap: \texttt{H6\_GatedHyb} boosts every family, lifting Korean sovereign \texttt{KT-Mi:dm-3.0-Pro} from $44.4\%\!\to\!90.7\%$ ($+46.3$ pp). \textbf{(b)} Two-way ANOVA variance attribution ($\eta^2$) on balanced 108-scenario grids: harness variance reaches \textbf{3.44$\times$} model variance on \texttt{S2 VPIS} and \textbf{1.75$\times$} on \texttt{S2 FullMCR}. \textbf{(c)} Study~2 cost--\texttt{DetMCR} Pareto frontier placing \texttt{H6\_GatedHyb} at the decisive upper-left frontier (\$0.28/1k, $86.6\%$).}
+\label{fig:pareto}
+\end{figure*}
+
+\input{generated/tab_crossmodel.tex}
+
+\section{Study 4: Same-Family Scaling Matrix}
+\label{sec:app-scaling}
+Table~\ref{tab:study4-scaling} reports the complete Study~4 same-family small+harness vs.\ large raw/TTS evaluation on the balanced $N=54$ core suites ($18$ EN-US, $18$ ZH-CN, $18$ KO-KR), audited independently by \texttt{Claude-Haiku-5.5}.
+\input{generated/tab_study4_scaling.tex}
+
+\section{Paired Hypothesis Tests}
+\label{sec:app-paired}
+Table~\ref{tab:paired-tests} reports paired bootstrap 95\% CIs and Holm--Bonferroni-adjusted Wilcoxon signed-rank tests.
+\input{generated/tab_paired_tests.tex}
+
+\section{Order-Swapped Pairwise Head-to-Head Audits}
+\label{sec:app-pairwise}
+Table~\ref{tab:pairwise} reports order-swapped pairwise win rates and flip rates across all three judge families.
+\input{generated/tab_pairwise.tex}
+
+\section{External Coding-Agent Handoff Protocol and Cost Ledger}
+\label{sec:app-cost}
+To ensure reproducibility without GPU or heavy API budgets, \texttt{handoff/\allowbreak EXTERNAL\_EVAL\_HANDOFF.md} documents strict blinding rules, 1--5 rubric definitions, binary overtransfer flags, and strict JSONL schemas for any external coding agent (e.g., Codex, Claude Code, Muse, Gemini CLI). Outputs placed in \texttt{outputs/eval\_judges/\allowbreak<slug>\_\{rubric,pairwise\}.jsonl} are validated and merged via \texttt{scripts/\allowbreak merge\_external\_judges.py \allowbreak --rebuild-paper}.
+
+\begin{table}[H]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Pipeline Stage & Calls & Cost (USD) \\
+\midrule
+Smoke Tests (9 model probes) & 9 & \$0.0004 \\
+Study~1 Synthesis (2,520 dialogues) & 7,951 & \$0.9904 \\
+Study~2 V2R Synthesis (2,592 dialogues) & 9,585 & \$1.4860 \\
+Study~3 Online Agent + Sim (2,106 eps.) & 13,781 & \$0.7706 \\
+OpenRouter Rubrics (10,224 main + cached) & 14,740 & \$0.9987 \\
+OpenRouter Pairwise (2,052 main + cached) & 7,314 & \$0.5701 \\
+Study~4 Scaling Gen + Smoke (1,674 outputs) & 5,409 & \$0.5485 \\
+Study~4 Haiku Eval (1,727 rubrics) & 1,728 & \$0.2294 \\
+\midrule
+\textbf{Total Verified OpenRouter Spend} & \textbf{60,517} & \textbf{\$5.5942} \\
+\midrule
+Direct Google Gemini (external, 270 rubrics + 132 votes) & 402 & \$0.0000 \\
+\bottomrule
+\end{tabular}}
+\caption{Exact cumulative OpenRouter API call and billed USD audit from the SQLite \texttt{BudgetLedger} (cap: \$6.40; remaining: \$0.81), summing verbatim to 60,517 calls. Direct Google Gemini calls (402) ran externally at \$0.00, and all cached calls were reused at \$0.}
+\label{tab:cost-audit}
+\end{table}
+
+\end{document}

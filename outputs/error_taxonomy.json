@@ -1,0 +1,383 @@
+{
+  "study1": {
+    "H0_Raw": {
+      "n": 216,
+      "det_pass_rate": 0.662,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 125,
+        "EN_SLANG_IN_FORMAL": 34,
+        "TURN_COUNT_OUT_OF_RANGE": 15,
+        "KO_SPEAKER_DRIFT": 9,
+        "ZH_NI_INSTEAD_OF_NIN": 7,
+        "TOO_FEW_SPEAKERS": 6,
+        "CONSECUTIVE_SAME_SPEAKER": 5,
+        "SCRIPT_RATIO_LOW": 3
+      },
+      "total_issues": 204,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H1_TTS": {
+      "n": 216,
+      "det_pass_rate": 0.6852,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 108,
+        "EN_SLANG_IN_FORMAL": 31,
+        "TURN_COUNT_OUT_OF_RANGE": 15,
+        "CONSECUTIVE_SAME_SPEAKER": 9,
+        "KO_SPEAKER_DRIFT": 8,
+        "ZH_NI_INSTEAD_OF_NIN": 8,
+        "TOO_FEW_SPEAKERS": 5,
+        "META_LECTURE_DETECTED": 1
+      },
+      "total_issues": 185,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H2_Contract": {
+      "n": 216,
+      "det_pass_rate": 0.9213,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 50,
+        "KO_SPEAKER_DRIFT": 7,
+        "CONSECUTIVE_SAME_SPEAKER": 3,
+        "TURN_COUNT_OUT_OF_RANGE": 2,
+        "TOO_FEW_SPEAKERS": 1,
+        "SCRIPT_RATIO_LOW": 1,
+        "META_LECTURE_DETECTED": 1
+      },
+      "total_issues": 65,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H3_V2R_FSM": {
+      "n": 216,
+      "det_pass_rate": 0.6111,
+      "issue_counts": {
+        "CONSECUTIVE_SAME_SPEAKER": 77,
+        "KO_REGISTER_MISMATCH": 46,
+        "KO_SPEAKER_DRIFT": 7,
+        "SCRIPT_RATIO_LOW": 1
+      },
+      "total_issues": 131,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H4_DetVerify": {
+      "n": 216,
+      "det_pass_rate": 0.9028,
+      "issue_counts": {
+        "CONSECUTIVE_SAME_SPEAKER": 13,
+        "KO_REGISTER_MISMATCH": 12,
+        "KO_SPEAKER_DRIFT": 7
+      },
+      "total_issues": 32,
+      "det_caught": 83,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.537,
+      "initial_det_pass": 0.6157,
+      "final_det_pass_on_init": 0.9028
+    },
+    "H5_Full": {
+      "n": 216,
+      "det_pass_rate": 0.8009,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 36,
+        "CONSECUTIVE_SAME_SPEAKER": 36,
+        "KO_SPEAKER_DRIFT": 6
+      },
+      "total_issues": 78,
+      "det_caught": 91,
+      "sem_caught": 140,
+      "avg_repair_rounds": 1.333,
+      "initial_det_pass": 0.5787,
+      "final_det_pass_on_init": 0.8009
+    },
+    "H6_GatedHybrid": {
+      "n": 216,
+      "det_pass_rate": 0.9676,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 14,
+        "KO_SPEAKER_DRIFT": 6
+      },
+      "total_issues": 20,
+      "det_caught": 13,
+      "sem_caught": 121,
+      "avg_repair_rounds": 0.602,
+      "initial_det_pass": 0.9398,
+      "final_det_pass_on_init": 0.9676
+    }
+  },
+  "study2": {
+    "H0_Raw": {
+      "n": 216,
+      "det_pass_rate": 0.4722,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 130,
+        "EN_SLANG_IN_FORMAL": 34,
+        "V2R_PREMATURE_APOLOGY": 26,
+        "TURN_COUNT_OUT_OF_RANGE": 25,
+        "V2R_NO_REPAIR_CUE_DETECTED": 22,
+        "KO_SPEAKER_DRIFT": 22,
+        "ZH_NI_INSTEAD_OF_NIN": 7,
+        "CONSECUTIVE_SAME_SPEAKER": 6,
+        "TOO_FEW_SPEAKERS": 5,
+        "SCRIPT_RATIO_LOW": 2
+      },
+      "total_issues": 279,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H1_TTS": {
+      "n": 216,
+      "det_pass_rate": 0.5,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 109,
+        "EN_SLANG_IN_FORMAL": 30,
+        "TURN_COUNT_OUT_OF_RANGE": 25,
+        "V2R_PREMATURE_APOLOGY": 24,
+        "V2R_NO_REPAIR_CUE_DETECTED": 20,
+        "KO_SPEAKER_DRIFT": 15,
+        "ZH_NI_INSTEAD_OF_NIN": 11,
+        "CONSECUTIVE_SAME_SPEAKER": 6,
+        "TOO_FEW_SPEAKERS": 3,
+        "SCRIPT_RATIO_LOW": 1
+      },
+      "total_issues": 244,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H2_Contract": {
+      "n": 216,
+      "det_pass_rate": 0.6759,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 46,
+        "V2R_NO_REPAIR_CUE_DETECTED": 23,
+        "V2R_PREMATURE_APOLOGY": 14,
+        "CONSECUTIVE_SAME_SPEAKER": 13,
+        "V2R_POST_REPAIR_REGISTER_FAIL": 13,
+        "KO_SPEAKER_DRIFT": 12,
+        "V2R_MISSING_PHASES": 9,
+        "V2R_NON_MONOTONIC_PHASE_ORDER": 7,
+        "TURN_COUNT_OUT_OF_RANGE": 4,
+        "V2R_CORE_ARC_COLLAPSED": 1,
+        "SCRIPT_RATIO_LOW": 1
+      },
+      "total_issues": 143,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H3_V2R_FSM": {
+      "n": 216,
+      "det_pass_rate": 0.3333,
+      "issue_counts": {
+        "CONSECUTIVE_SAME_SPEAKER": 106,
+        "KO_REGISTER_MISMATCH": 32,
+        "V2R_NO_REPAIR_CUE_DETECTED": 25,
+        "V2R_PREMATURE_APOLOGY": 12,
+        "V2R_POST_REPAIR_REGISTER_FAIL": 11,
+        "KO_SPEAKER_DRIFT": 8,
+        "TURN_COUNT_OUT_OF_RANGE": 7,
+        "V2R_NON_MONOTONIC_PHASE_ORDER": 4,
+        "V2R_MISSING_PHASES": 4,
+        "V2R_CORE_ARC_COLLAPSED": 3
+      },
+      "total_issues": 212,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "H4_DetVerify": {
+      "n": 216,
+      "det_pass_rate": 0.6111,
+      "issue_counts": {
+        "CONSECUTIVE_SAME_SPEAKER": 46,
+        "V2R_NO_REPAIR_CUE_DETECTED": 18,
+        "KO_REGISTER_MISMATCH": 17,
+        "KO_SPEAKER_DRIFT": 10,
+        "V2R_PREMATURE_APOLOGY": 8,
+        "V2R_POST_REPAIR_REGISTER_FAIL": 7,
+        "V2R_NON_MONOTONIC_PHASE_ORDER": 7,
+        "V2R_MISSING_PHASES": 1,
+        "V2R_CORE_ARC_COLLAPSED": 1,
+        "ZH_NI_INSTEAD_OF_NIN": 1
+      },
+      "total_issues": 116,
+      "det_caught": 160,
+      "sem_caught": 0,
+      "avg_repair_rounds": 1.241,
+      "initial_det_pass": 0.2593,
+      "final_det_pass_on_init": 0.6111
+    },
+    "H5_Full": {
+      "n": 216,
+      "det_pass_rate": 0.5926,
+      "issue_counts": {
+        "CONSECUTIVE_SAME_SPEAKER": 65,
+        "V2R_NO_REPAIR_CUE_DETECTED": 22,
+        "KO_REGISTER_MISMATCH": 9,
+        "V2R_PREMATURE_APOLOGY": 8,
+        "V2R_POST_REPAIR_REGISTER_FAIL": 4,
+        "TURN_COUNT_OUT_OF_RANGE": 3,
+        "V2R_NON_MONOTONIC_PHASE_ORDER": 2,
+        "KO_SPEAKER_DRIFT": 2,
+        "V2R_MISSING_PHASES": 1,
+        "V2R_CORE_ARC_COLLAPSED": 1,
+        "ZH_NI_INSTEAD_OF_NIN": 1
+      },
+      "total_issues": 118,
+      "det_caught": 133,
+      "sem_caught": 139,
+      "avg_repair_rounds": 1.593,
+      "initial_det_pass": 0.3843,
+      "final_det_pass_on_init": 0.5926
+    },
+    "H6_GatedHybrid": {
+      "n": 216,
+      "det_pass_rate": 0.8657,
+      "issue_counts": {
+        "KO_REGISTER_MISMATCH": 24,
+        "V2R_NO_REPAIR_CUE_DETECTED": 13,
+        "V2R_PREMATURE_APOLOGY": 8,
+        "V2R_POST_REPAIR_REGISTER_FAIL": 6,
+        "KO_SPEAKER_DRIFT": 5
+      },
+      "total_issues": 56,
+      "det_caught": 47,
+      "sem_caught": 108,
+      "avg_repair_rounds": 0.681,
+      "initial_det_pass": 0.7824,
+      "final_det_pass_on_init": 0.8657
+    }
+  },
+  "study3": {
+    "A0_RawAgent": {
+      "n": 216,
+      "det_pass_rate": 0.7917,
+      "issue_counts": {
+        "RESPONSE_TOO_LONG": 17,
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 16,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 9,
+        "AGENT_SCRIPT_MISMATCH": 7,
+        "AGENT_EN_SLANG_IN_FORMAL": 4,
+        "AGENT_META_LEAK": 1
+      },
+      "total_issues": 54,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "A1_TTS_Agent": {
+      "n": 216,
+      "det_pass_rate": 0.7963,
+      "issue_counts": {
+        "RESPONSE_TOO_LONG": 26,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 11,
+        "AGENT_EN_SLANG_IN_FORMAL": 7,
+        "AGENT_SCRIPT_MISMATCH": 7,
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 5
+      },
+      "total_issues": 56,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "A2_ProfileOnly": {
+      "n": 216,
+      "det_pass_rate": 0.75,
+      "issue_counts": {
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 26,
+        "RESPONSE_TOO_LONG": 24,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 11,
+        "AGENT_SCRIPT_MISMATCH": 7,
+        "AGENT_EN_SLANG_IN_FORMAL": 3,
+        "RESPONSE_TOO_SHORT": 1
+      },
+      "total_issues": 72,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "A3_ScopeGated": {
+      "n": 216,
+      "det_pass_rate": 0.8287,
+      "issue_counts": {
+        "RESPONSE_TOO_LONG": 18,
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 10,
+        "AGENT_SCRIPT_MISMATCH": 8,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 5,
+        "AGENT_EN_SLANG_IN_FORMAL": 2,
+        "AGENT_META_LEAK": 1,
+        "RESPONSE_TOO_SHORT": 1
+      },
+      "total_issues": 45,
+      "det_caught": 0,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "A4_RegisterLock": {
+      "n": 216,
+      "det_pass_rate": 0.8611,
+      "issue_counts": {
+        "RESPONSE_TOO_LONG": 12,
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 10,
+        "AGENT_SCRIPT_MISMATCH": 6,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 4,
+        "AGENT_EN_SLANG_IN_FORMAL": 1
+      },
+      "total_issues": 33,
+      "det_caught": 33,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    },
+    "A5_FullAgentHarness": {
+      "n": 216,
+      "det_pass_rate": 0.8704,
+      "issue_counts": {
+        "RESPONSE_TOO_LONG": 12,
+        "AGENT_KO_BANMAL_IN_POLITE_SCOPE": 8,
+        "AGENT_SCRIPT_MISMATCH": 6,
+        "AGENT_ZH_NI_INSTEAD_OF_NIN": 4
+      },
+      "total_issues": 30,
+      "det_caught": 30,
+      "sem_caught": 0,
+      "avg_repair_rounds": 0.0,
+      "initial_det_pass": null,
+      "final_det_pass_on_init": null
+    }
+  }
+}
