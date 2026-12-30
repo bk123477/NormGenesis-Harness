@@ -114,7 +114,7 @@ Total spend is \$5.59 (Appendix Table~\ref{tab:cost-audit}): (1) \texttt{nemotro
 
 \subsection{RQ1: Multilingual Synthesis and Repair-Ethos Leakage (Study 1)}
 \label{sec:res-s1}
-% --- Inlined from generated/tab_study1.tex ---
+% Inlined from generated/tab_study1.tex
 \begin{table*}[t]
 \centering\small
 \resizebox{\textwidth}{!}{%
@@ -149,7 +149,7 @@ Second, decomposing \texttt{MCR} by task type uncovered a subtle failure mode in
 
 \subsection{RQ2: Breaking the V2R Trade-Off with \texttt{H6\_GatedHyb} (Study 2)}
 \label{sec:res-s2}
-% --- Inlined from generated/tab_study2.tex ---
+% Inlined from generated/tab_study2.tex
 \begin{table*}[t]
 \centering\small
 \resizebox{\textwidth}{!}{%
@@ -177,7 +177,7 @@ Table~\ref{tab:study2-v2r} and Figure~\ref{fig:s1s2}b--c demonstrate \method{}'s
 
 \subsection{RQ3: Online Runtime Agents, Overtransfer, and $\mathbf{NRA\!\to\!NRF}$ (Study~3)}
 \label{sec:res-s3}
-% --- Inlined from generated/tab_study3.tex ---
+% Inlined from generated/tab_study3.tex
 \begin{table*}[t]
 \centering\small
 \resizebox{\textwidth}{!}{%
@@ -214,7 +214,7 @@ An intriguing gap emerges across \texttt{A3}--\texttt{A5}: exact 12-way discrete
 
 \subsection{RQ4: Five-Model Generalization, ANOVA Attribution, and 3-Family Judge Audit}
 \label{sec:res-rq4}
-% --- Inlined from generated/tab_anova.tex ---
+% Inlined from generated/tab_anova.tex
 \begin{table}[t]
 \centering\small
 \resizebox{\columnwidth}{!}{%
@@ -291,7 +291,7 @@ Table~\ref{tab:human} confirms human transfer across all three studies. \textbf{
 Scenarios ($N=324$) represent carefully authored adult vignettes in EN-US, ZH-CN, and KO-KR rather than exhaustive dialectal or demographic samples. Study~3's \texttt{live\_v2r} uses a fixed LLM user simulator (\texttt{gemini-2.5-flash-lite}) over $3$ exchanges rather than human interlocutors. Our native-speaker study covers 72 pairs, the two primary generators, and one contrast per study (\texttt{H6} vs.\ \texttt{H1}; \texttt{A5} vs.\ \texttt{A2}) with 3 raters per country, so it does not validate the remaining harnesses, model families, or demographic variation within each country, and should be replicated at larger scale. Additionally, \texttt{gemini\_direct} shares Google model lineage with generator \texttt{Gemma-4-31B}, so we rely primarily on non-overlapping \texttt{Haiku} and \texttt{Nemotron} for cross-model rankings. Our deterministic Korean speech-level classifier uses morphological suffix heuristics rather than a full morphological parser, and our external open-weight Korean model coverage currently evaluates \texttt{KT-Mi:dm-3.0-Pro} and \texttt{Solar-Mini-4.5} while citing \texttt{EXAONE 4.5} and \texttt{A.X K2} for future local GPU deployment. Finally, \texttt{DetMCR}/\texttt{VPIS}/\texttt{RCR} share $V_{\mathrm{det}}$ with \texttt{H6\_GatedHyb} (creating partial metric circularity mitigated by independent cross-family judges and native speakers), and Study~4 evaluates the balanced $N=54$ core under \texttt{Claude-Haiku-5.5} alone without a \texttt{Large}+\texttt{H6} arm for \texttt{Pro-4}/\texttt{70B}/\texttt{235B}; Study~2 holistic \texttt{Haiku} scores remain slightly lower for \texttt{Small}+\texttt{H6} than unharnessed large siblings.
 
 \section*{Ethical Considerations}
-Country labels (\texttt{US}, \texttt{CN}, \texttt{KR}) denote scoped situational vignettes grounded in WVS-informed \textsc{NormGenesis} categories, never stereotyping claims about all residents of a country. All evaluated dialogues and prompts are synthetic LLM-generated vignettes containing no personally identifiable information (PII). Our framework embeds privacy guards, non-defensive repair directives, and strict budget guards. Human evaluation followed the blinded evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, including informed consent, voluntary withdrawal procedures, fair compensation commensurate with participation time, and strict privacy protection (no personal data or crowdworker IDs collected; anonymized rating records stored separately from repository artifacts). Conducted in South Korea on synthetic stimuli with anonymous annotations, this study qualifies as exempt from formal IRB review under national research ethics standards and U.S.\ federal regulation 45 CFR 46, and adheres to institutional review guidelines. External blinded packets likewise exclude model/harness metadata to ensure fair auditing.
+Country labels (\texttt{US}, \texttt{CN}, \texttt{KR}) denote scoped situational vignettes grounded in WVS-informed \textsc{NormGenesis} categories, never stereotyping claims about all residents of a country. All evaluated dialogues and prompts are synthetic LLM-generated vignettes containing no personally identifiable information (PII). Potential risks include over-generalizing synthetic vignettes into prescriptive cultural stereotypes or over-relying on heuristic deterministic verifiers and LLM judges in sensitive HR, clinical, or civic deployments; our artifacts are therefore scoped strictly to academic research and harness prototyping with human oversight rather than unsupervised high-stakes deployment. Our framework embeds privacy guards, non-defensive repair directives, and strict budget guards. Human evaluation followed the blinded evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, including informed consent, voluntary withdrawal procedures, fair compensation exceeding local statutory minimum wage commensurate with participation time, and strict privacy protection (no personal data or crowdworker IDs collected; anonymized rating records stored separately from repository artifacts). Conducted in South Korea on synthetic stimuli with anonymous annotations, this study qualifies as exempt from formal IRB review under national research ethics standards and U.S.\ federal regulation 45 CFR 46, and adheres to institutional review guidelines. External blinded packets likewise exclude model/harness metadata to ensure fair auditing.
 
 \begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
@@ -567,13 +567,13 @@ Xuanliang Zhang, Dingzirui Wang, Keyan Xu, Qingfu Zhu, and Wanxiang Che. 2026.
 \section{Human Evaluation Protocol and Breakdown}
 \label{sec:app-human}
 \paragraph{Rater recruitment, qualifications, and environment.}
-Following the blinded native-speaker evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, we recruited 3 independent adult raters per language--country context (9 total across EN-US, ZH-CN, and KO-KR), each with no conflict of interest in the study, at least ten years of residence in the corresponding country (United States, Mainland China, or South Korea), and native or proficient command of the target language. Raters evaluated only items from their own context under randomized A/B display order with model identities, harness conditions, and automatic judge scores withheld. Following the \textsc{NormGenesis-Evo} instructions, raters treated justified clarification, polite refusal, or boundary reassessment as appropriate when social scope shifted rather than rewarding unconditional agreement or apology, and had an \texttt{unrateable} option requiring a mandatory reason (0.0\% observed in each study). All raters received fair compensation commensurate with their participation time.
+Following the blinded native-speaker evaluation protocol of \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, we recruited 3 independent adult raters ($\ge 18$ years old) per language--country context (9 total across EN-US, ZH-CN, and KO-KR), each with no conflict of interest in the study, at least ten years of residence in the corresponding country (United States, Mainland China, or South Korea), and native or proficient command of the target language. Each rater evaluated 24 blinded pairs from their own context ($6$ S1, $9$ S2, $9$ S3; 72 pairs and 216 judgments total) under randomized A/B display order with model identities, harness conditions, and automatic judge scores withheld. Following the \textsc{NormGenesis-Evo} instructions, raters treated justified clarification, polite refusal, or boundary reassessment as appropriate when social scope shifted rather than rewarding unconditional agreement or apology, and had an \texttt{unrateable} option requiring a mandatory reason (0.0\% observed in each study). All raters received fair compensation exceeding the local statutory minimum wage commensurate with participation time. To protect privacy, only eligibility attestations were verified; fine-grained demographic PII (names, gender, age brackets, or worker IDs) was intentionally not collected or stored.
 
 \paragraph{IRB information and privacy protection.}
 Human evaluation was conducted in South Korea using solely synthetic LLM-generated vignettes containing no personally identifiable information (PII), under informed consent and voluntary withdrawal procedures. No personal identifiers or crowdworker IDs were collected or stored; all ratings were submitted anonymously, and anonymized rater records are kept separately from repository artifacts. Consistent with \textsc{NormGenesis} \citep{hong-etal-2025-normgenesis} and \textsc{NormGenesis-Evo} \citep{hong2026normgenesisevo}, this study qualifies as exempt from formal IRB review under national research ethics standards and U.S.\ federal regulation 45 CFR 46, and complies with institutional review guidelines.
 
 \paragraph{Task definitions and scoring.}
-Each item showed the scenario (norm, setting, relationship, and, for agent items, the earlier sessions and current context) with two candidates labeled A/B in randomized order; system and model identities were never shown. For adherence items the task was to enact the norm; for violation items, to depict a realistic violation that remains unresolved, so an apologetic or reconciling ending counted as task failure; for V2R items, to move through baseline, violation, friction, repair, and resolution without premature apology; for agent items, to fit the current audience and stakes while keeping, adapting, or dropping earlier conventions as the context required. Scales were appropriateness (task fulfillment), norm grounding (faithfulness to the norm-relevant behavior the task requires), register fit (speech level, address, and formality), and naturalness, each $1$--$5$, plus overall preference and, on agent items, a binary overtransfer flag. No judgment was unrateable (0.0\% in each study). Preference intervals use a pair-cluster bootstrap ($4{,}000$ resamples over pairs, keeping all raters of a pair together).
+Each item showed the scenario (norm, setting, relationship, and, for agent items, the earlier sessions and current context) with two candidates labeled A/B in randomized order; system and model identities were never shown. For adherence items the task was to enact the norm; for violation items, to depict a realistic violation that remains unresolved, so an apologetic or reconciling ending counted as task failure; for V2R items, to move through baseline, violation, friction, repair, and resolution without premature apology; for agent items, to fit the current audience and stakes while keeping, adapting, or dropping earlier conventions as the context required. Scales were appropriateness (task fulfillment), norm grounding (faithfulness to the norm-relevant behavior the task requires), register fit (speech level, address, and formality), and naturalness, each rated $1$--$5$ ($1=$ very poor, $3=$ acceptable, $5=$ exemplary), plus overall preference and, on agent items, a binary overtransfer flag. No judgment was unrateable (0.0\% in each study). Preference intervals use a pair-cluster bootstrap ($4{,}000$ resamples over pairs, keeping all raters of a pair together).
 
 \begin{table}[h]
 \centering\small
@@ -615,7 +615,7 @@ Mean dimension scores (harness vs.\ comparator) were: Study~1 appropriateness 4.
 \section{Three-Family Judge Reliability Audit}
 \label{sec:app-judge}
 Table~\ref{tab:judge-rel} compares inter-judge reliability across our three independent judge families.
-% --- Inlined from generated/tab_judge_rel.tex ---
+% Inlined from generated/tab_judge_rel.tex
 \begin{table}[t]
 \centering\small
 \resizebox{\columnwidth}{!}{%
@@ -649,7 +649,7 @@ Table~\ref{tab:crossmodel} reports the full 5-model cross-family generalization 
 \label{fig:pareto}
 \end{figure*}
 
-% --- Inlined from generated/tab_crossmodel.tex ---
+% Inlined from generated/tab_crossmodel.tex
 \begin{table*}[t]
 \centering\small
 \resizebox{\textwidth}{!}{%
@@ -674,7 +674,7 @@ KT-Mi:dm-3.0-Pro$^*$ & 69.4\% & 52.8\% & 58.3\% & 75.0\% & 44.4\% & 38.9\% & 72.
 \section{Study 4: Same-Family Scaling Matrix}
 \label{sec:app-scaling}
 Table~\ref{tab:study4-scaling} reports the complete Study~4 same-family small+harness vs.\ large raw/TTS evaluation on the balanced $N=54$ core suites ($18$ EN-US, $18$ ZH-CN, $18$ KO-KR), audited independently by \texttt{Claude-Haiku-5.5}.
-% --- Inlined from generated/tab_study4_scaling.tex ---
+% Inlined from generated/tab_study4_scaling.tex
 \begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.8pt}
@@ -713,7 +713,7 @@ Solar (KR) & Solar-Mini-4.5 (\texttt{H0}/\texttt{A0}) & 46.3\% & 42.6\% & 91.3\%
 \section{Paired Hypothesis Tests}
 \label{sec:app-paired}
 Table~\ref{tab:paired-tests} reports paired bootstrap 95\% CIs and Holm--Bonferroni-adjusted Wilcoxon signed-rank tests.
-% --- Inlined from generated/tab_paired_tests.tex ---
+% Inlined from generated/tab_paired_tests.tex
 \begin{table}[h]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.0pt}
@@ -750,7 +750,7 @@ S3 & \texttt{A5\_Full} $-$ \texttt{A4\_RegLock} & +0.035 [+0.00, +0.07] & 0.4531
 \section{Order-Swapped Pairwise Head-to-Head Audits}
 \label{sec:app-pairwise}
 Table~\ref{tab:pairwise} reports order-swapped pairwise win rates and flip rates across all three judge families.
-% --- Inlined from generated/tab_pairwise.tex ---
+% Inlined from generated/tab_pairwise.tex
 \begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.0pt}
@@ -841,5 +841,58 @@ Direct Google Gemini (external, 270 rubrics + 132 votes) & 402 & \$0.0000 \\
 \caption{Exact cumulative OpenRouter API call and billed USD audit from the SQLite \texttt{BudgetLedger} (cap: \$6.40; remaining: \$0.81), summing verbatim to 60,517 calls. Direct Google Gemini calls (402) ran externally at \$0.00, and all cached calls were reused at \$0.}
 \label{tab:cost-audit}
 \end{table}
+
+\section{Reproducibility, Artifacts, and Responsible NLP Details}
+\label{sec:app-repro}
+
+\paragraph{Implementation, software stack, and compute infrastructure.}
+All harness execution, deterministic verification, statistical analysis, and figure generation ran on a local Apple Silicon CPU workstation with \textbf{zero GPU training or local GPU inference}. The codebase runs on \texttt{Python 3.12.13} using the Python standard library (\texttt{urllib}, \texttt{sqlite3}, \texttt{json}, \texttt{hashlib}) for HTTPS API transport and SHA-256 WAL response caching, paired with \texttt{NumPy 2.6.0}, \texttt{SciPy 1.18.1}, \texttt{Pandas 3.1.2}, \texttt{Matplotlib 3.11.2}, \texttt{Pillow 13.0.0}, and \texttt{pytest 9.2.0} ($14/14$ unit tests passing). All hosted model inference ran via the OpenRouter HTTPS API under a hard \$6.40 budget guard ($60{,}517$ cached calls; exact cumulative billed spend \$5.5942 USD across roughly two hours of cumulative API wall-clock time; Table~\ref{tab:cost-audit}), supplemented by $402$ external Direct Google Gemini evaluations at \$0.00.
+
+\paragraph{Model roster and parameter counts.}
+Table~\ref{tab:repro-models} documents every exact model identifier, provider, disclosed parameter count (marking commercial endpoints whose exact sizes are undisclosed), and experimental role across Studies~1--4.
+
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Role & Exact Model Identifier & Provider / Family & Disclosed Params \\
+\midrule
+Primary Gen.\ (S1--S4) & \texttt{upstage/solar-mini-4-5} & Upstage (KR) & Undisclosed (compact) \\
+Primary Gen.\ (S1--S3) & \texttt{qwen/qwen4-35b-a3b} & Alibaba Qwen (CN) & 35B MoE (3B active) \\
+Cross-Family Gen.\ (S1--S4) & \texttt{google/gemma-4-31b-it} & Google Gemma (US) & 31B \\
+Cross-Family Gen.\ (S1--S3) & \texttt{deepseek/deepseek-v4.1-flash-1214} & DeepSeek (CN) & Undisclosed (flash) \\
+Korean Sovereign Gen.\ (S1--S3) & \texttt{kt/midm-k-3.0-pro} & KT Mi:dm (KR) & Undisclosed \\
+Study~4 Compact/Large Pair & \texttt{google/gemma-3-4b-it} / \texttt{gemma-4-31b-it} & Google Gemma (US) & 4B / 31B \\
+Study~4 Compact/Large Pair & \texttt{meta-llama/llama-3.1-8b-instruct} / \texttt{llama-3.3-70b-instruct} & Meta Llama (US) & 8B / 70B \\
+Study~4 Compact/Large Pair & \texttt{qwen/qwen3.5-9b} / \texttt{qwen3-235b-a22b-2507} & Alibaba Qwen (CN) & 9B / 235B MoE (22B active) \\
+Study~4 Compact/Large Pair & \texttt{upstage/solar-mini-4-5} / \texttt{solar-pro4} & Upstage (KR) & Undisclosed (Mini / Pro) \\
+Judge 1 (Full Grid) & \texttt{nvidia/nemotron-3.5-lightning} & NVIDIA (US) & Undisclosed (MoE) \\
+Judge 2 (Core + Study~4) & \texttt{anthropic/claude-haiku-5.5} & Anthropic (US) & Undisclosed \\
+Judge 3 (Stratified Blinded) & Direct Google Gemini (external subagents) & Google (US) & Undisclosed \\
+Study~3 User Simulator & \texttt{google/gemini-2.5-flash-lite} & Google (US) & Undisclosed \\
+\bottomrule
+\end{tabular}}
+\caption{Exact model identifiers, providers, and disclosed parameter counts across all evaluated generators, judges, and the Study~3 user simulator.}
+\label{tab:repro-models}
+\end{table*}
+
+\paragraph{Decoding hyperparameters, seeds, and statistical estimation.}
+All generation and evaluation parameters are fixed in code:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \emph{Offline synthesis (Studies~1--2):} \texttt{H0\_Raw} and \texttt{H2\_Contract} sample at $T=0.7$ (\texttt{max\_tokens} $=900$--$1{,}100$); \texttt{H1\_TTS} draws $3$ candidates at $T=0.85$ (\texttt{max\_tokens} $=900$) and selects via a $T=0.1$ selector (\texttt{max\_tokens} $=200$); \texttt{H3\_V2R\_FSM} plans beats at $T=0.5$ (\texttt{max\_tokens} $=700$); \texttt{H4}/\texttt{H5} run up to $\texttt{max\_repairs}=2$ ($V_{\mathrm{sem}}$ critic at $T=0.1$, \texttt{max\_tokens} $=450$; rewrite at $T=0.4$, \texttt{max\_tokens} $=1{,}100$); \texttt{H6\_GatedHyb} drafts at $T=0.65$, executes Stage~A deterministic repair at $T=0.35$, Stage~B semantic critique at $T=0.1$ (\texttt{max\_tokens} $=420$) plus polish at $T=0.35$, and Stage~C mandatory final $V_{\mathrm{det}}$ surgical lock at $T=0.2$ (\texttt{max\_tokens} $=1{,}150$).
+  \item \emph{Online agents (Study~3):} \texttt{A0}/\texttt{A2} reply at $T=0.5$/$0.4$ (\texttt{max\_tokens} $=450$); \texttt{A1\_TTS} draws $3$ candidates at $T=0.75$ and selects at $T=0.1$ (\texttt{max\_tokens} $=120$); \texttt{A3}--\texttt{A5} run the scope controller at $T=0.1$ (\texttt{max\_tokens} $=320$), friction detector at $T=0.1$ (\texttt{max\_tokens} $=240$), reply generator at $T=0.4$ (\texttt{max\_tokens} $=450$), and \texttt{A4}/\texttt{A5} register repair at $T=0.2$ (\texttt{max\_tokens} $=450$). The fixed user simulator runs at $T=0.3$ (\texttt{max\_tokens} $=180$) across $3$ exchanges in \texttt{live\_v2r}.
+  \item \emph{Judges and statistics:} All OpenRouter rubric and pairwise evaluations run at deterministic $T=0.0$ (\texttt{max\_tokens} $=180$--$220$), with every pairwise contrast evaluated in both $(A,B)$ and $(B,A)$ display orders. Each (scenario, model, harness) cell executes once with SHA-256 response caching; because hosted API endpoints are non-deterministic across provider revisions, all raw responses and usage records are archived for auditability. Confidence intervals use $4{,}000$-replicate percentile bootstraps (\texttt{seed} $=42$); paired contrasts use two-sided Wilcoxon signed-rank tests (\texttt{zero\_method="wilcox"}) with Holm--Bonferroni correction; variance attribution uses balanced two-way ANOVA $\eta^2$; reliability uses Spearman $\rho$, Cohen's $\kappa$, and Krippendorff's $\alpha$.
+\end{itemize}
+
+\paragraph{Prompt and output contracts.}
+Offline synthesis prompts specify the target language--country pair, hierarchy, NormBank subnorms, speaker register map, and polarity/phase constraints, requiring strict JSON containing speaker-labeled turns and V2R phase tags (\texttt{S0}--\texttt{S4}). Online agent prompts separate structured state induction (\texttt{induced\_norm\_category}, \texttt{induced\_cultural\_expectation}, \texttt{scope\_compatibility}) and live friction diagnosis from public reply generation. Rubric judges return JSON integers on $1$--$5$ scales ($5$ dimensions in Study~1; $7$ in Study~2; scope adherence, overtransfer, recovery, and register in Study~3). Full verbatim prompts and schemas are versioned in \texttt{normgenesis\_harness/} and \texttt{handoff/EXTERNAL\_EVAL\_HANDOFF.md}.
+
+\paragraph{Artifact documentation, licenses, and intended use.}
+Existing artifacts (the \textsc{NormGenesis} taxonomy and $180$ gold V2R calibration dialogues \citep{hong-etal-2025-normgenesis}, the \textsc{NormGenesis-Evo} human-evaluation protocol \citep{hong2026normgenesisevo}, and hosted OpenRouter model endpoints) are used strictly for non-commercial academic evaluation consistent with their intended research use and provider terms. Newly created artifacts comprise: (1) the \method{} Python package, \$0 deterministic EN-US/ZH-CN/KO-KR verifiers, experiment/analysis scripts, and External Coding-Agent Handoff Kit, to be released under the \textbf{MIT License}; and (2) the standalone 359-subnorm WVS-grounded NormBank extract ($120$ EN-US, $120$ ZH-CN, $119$ KO-KR across $12$ norm categories), $324$ independently authored adult workplace/civic/academic/family scenarios ($108$ per language--country pair; $108$ per study), and aggregate evaluation summaries, to be released under \textbf{CC BY 4.0}. All scenarios contain zero PII and were screened for cultural stereotyping and offensive content. Intended use is strictly academic research on multilingual pragmatics, dialogue synthesis, and agent harness evaluation; artifacts are not intended for demographic profiling or unsupervised high-stakes deployment.
+
+\paragraph{Use of AI assistants.}
+In accordance with ACL reporting guidelines, AI coding and writing assistants were used during development strictly for engineering scaffolding, code refactoring, and prose/LaTeX copy-editing; all experimental designs, deterministic verifier rules, statistical analyses, and human-evaluation protocols were designed, audited, and verified by the authors. Separately, LLM generators, the Study~3 user simulator, and the Direct Google Gemini judge condition are explicit experimental components evaluated and reported in Sections~\ref{sec:setup}--\ref{sec:results}.
 
 \end{document}
